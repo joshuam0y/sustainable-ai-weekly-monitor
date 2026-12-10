@@ -1,5 +1,6 @@
 import html as html_lib
 import re
+import socket
 import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -99,27 +100,55 @@ def is_relevant(title, category, source=""):
 # example that passed the gate above: "ERCOT Hits Pause on Texas Data Center
 # Queue. How Worried Should AI Infrastructure Investors Be?" -- has "data
 # center" and "AI", but is an investor-sentiment story, not a Scope 3
-# emissions one. STRONG_ENVIRONMENTAL_KEYWORDS below is the subset of
-# ENVIRONMENTAL_KEYWORDS that's actually specific to emissions/sustainability
-# substance (as opposed to "grid" or "data center", which show up in plain
-# business/infrastructure stories too) -- a title with investor/market
-# framing AND none of these strong terms is cheap, free evidence of exactly
-# the false-positive pattern flagged. This doesn't replace the Gemini
+# emissions one. A headline is auto-hidden only when it is an obvious stock
+# roundup, or when it uses softer market wording ("investors", "stocks",
+# "earnings") AND has none of the strong environmental terms below. Grid,
+# water, cooling, climate, and CO2 are included in that strong list: real
+# stories about those were being hidden because the headline also said
+# "investment" or "shares". This doesn't replace the Gemini
 # classification in ai_summary.py (which still runs on everything else and
 # catches subtler cases) -- it just catches the obvious ones without
 # spending an API call, and per the same "never hard-delete" principle used
 # elsewhere in this project, it soft-hides (is_core_topic = 0) rather than
 # skipping insertion entirely, so it stays reviewable via the "Show
 # off-topic mentions too" toggle instead of silently vanishing.
+# Substance that means "don't auto-hide this, let Gemini decide." Broader
+# than the old list on purpose: "investment" and "grid" show up in real
+# emissions, water, and power-demand stories. Auto-hiding those was the
+# false positive (a CO2 buildout analysis, a data-center queue report, a
+# headline that only says "shares" because someone shares a finding).
 STRONG_ENVIRONMENTAL_KEYWORDS = re.compile(
-    r"carbon|emission|footprint|scope ?3|\bghg\b|net.?zero|sustainab|greenhouse|renewable",
+    r"carbon|emission|\bco2\b|carbon dioxide|footprint|scope ?3|\bghg\b|net.?zero|"
+    r"sustainab|greenhouse|renewable|\bclimate\b|\besg\b|\bwater\b|cooling|"
+    r"electricity|\bpower demand\b|\bgrid\b",
     re.IGNORECASE,
 )
 
-FINANCIAL_ANGLE_KEYWORDS = re.compile(
-    r"investor|invest(?:ing|ment)?s?\b|\bstocks?\b|\bshares\b|earnings|market cap|valuation|"
-    r"how worried should|\bqueue\b|buildout|capacity crunch|\bipo\b|hedge fund|"
-    r"should .* be\b",
+# Obvious market roundups. These stay hidden even if they also say "energy"
+# or "power" -- "12 stocks to watch" is not this beat. Checked against the
+# stored prefilter set: this list keeps the stock-tip headlines and lets
+# the emissions/water/grid ones through to Gemini.
+HARD_MARKET_KEYWORDS = re.compile(
+    r"\bstocks?\s+to\s+watch\b|\bstock\s+forecast\b|\bbetter\s+buy\b|"
+    r"\bshares?\s+(?:fall|falls|fell|rise|rises|rose|drop|drops|dropped|jump|jumps|jumped|"
+    r"surge|surges|surged|plunge|plunges|plunged|climb|climbs|climbed|gain|gains|gained|"
+    r"lose|loses|lost|slip|slips|slipped|slide|slides|slid|tumble|tumbles|tumbled)\b|"
+    r"\bstocks?\s+(?:fall|falls|fell|rise|rises|rose|drop|drops|dropped|jump|jumps|jumped|"
+    r"surge|surges|surged|plunge|plunges|plunged|climb|climbs|climbed|gain|gains|gained|"
+    r"lose|loses|lost|slip|slips|slipped|slide|slides|slid|tumble|tumbles|tumbled)\b|"
+    r"\bsell[- ]?off\b|\bshare\s+price\b|\bstock\s+price\b|"
+    r"\bwhich\b.{0,48}\bstocks?\b|\d+\s+stocks?\b",
+    re.IGNORECASE,
+)
+
+# Softer market wording. Only auto-hides when the headline has NONE of the
+# strong environmental terms above. Bare "shares", "invest", "investment",
+# "queue", and "buildout" used to be in this list and were wrong: "OpenAI
+# shares how much one query uses" and "data center queue totals 75.8GW"
+# are not stock stories.
+SOFT_MARKET_KEYWORDS = re.compile(
+    r"\binvestors?\b|\bstocks?\b|\bearnings\b|market cap|\bvaluation\b|"
+    r"how worried should|\bhedge funds?\b",
     re.IGNORECASE,
 )
 
@@ -130,7 +159,9 @@ INVESTOR_ANGLE_SUMMARY = (
 
 
 def _is_investor_angle_without_substance(title):
-    return bool(FINANCIAL_ANGLE_KEYWORDS.search(title) and not STRONG_ENVIRONMENTAL_KEYWORDS.search(title))
+    if HARD_MARKET_KEYWORDS.search(title):
+        return True
+    return bool(SOFT_MARKET_KEYWORDS.search(title) and not STRONG_ENVIRONMENTAL_KEYWORDS.search(title))
 
 
 def precheck_core_topic(title):
@@ -254,14 +285,57 @@ def dedupe_existing(conn):
 
 
 def strip_source_suffix(title, source):
-    """Google News RSS always appends ' - Source Name' to the title itself,
-    on top of giving it to us separately -- confirmed 100% consistent across
-    309 real production rows. Without this, every card shows the source
-    twice: once baked into the headline, once in the byline underneath."""
-    suffix = f" - {source}"
-    if source and title.endswith(suffix):
-        return title[: -len(suffix)]
+    """Google News RSS appends the outlet to the headline (' - Reuters').
+    A few direct feeds use a pipe or an en dash instead (' | Gulf Times',
+    ' – THISDAYLIVE'). Only strip it when it matches the source we already
+    store separately, so a real subtitle (' | John Harris') stays."""
+    if not title or not source:
+        return title
+    for sep in (" - ", " – ", " — ", " | "):
+        suffix = f"{sep}{source}"
+        if title.endswith(suffix):
+            cleaned = title[: -len(suffix)].rstrip()
+            return cleaned or title
     return title
+
+
+def clean_stored_titles(conn):
+    """Rewrite headlines already saved with a repeated outlet suffix.
+    New inserts strip it first; this catches the ones stored before that
+    covered pipes and dashes. A no-op once those rows are cleaned."""
+    rows = conn.execute("SELECT link, title, source FROM articles").fetchall()
+    updates = []
+    for row in rows:
+        cleaned = strip_source_suffix(row["title"], row["source"] or "")
+        if cleaned != row["title"]:
+            updates.append((cleaned, row["link"]))
+    if updates:
+        conn.executemany("UPDATE articles SET title = ? WHERE link = ?", updates)
+        print(f"clean_stored_titles: removed a repeated outlet suffix from {len(updates)} headline(s).")
+    return len(updates)
+
+
+def release_false_prefilters(conn):
+    """Rows the investor prefilter hid under an older, broader rule.
+    If the current rule would not hide them, clear the pinned score so the
+    Gemini pass can judge them. Rows the current rule still flags stay hidden."""
+    rows = conn.execute(
+        "SELECT link, title FROM articles WHERE ai_summary = ?",
+        (INVESTOR_ANGLE_SUMMARY,),
+    ).fetchall()
+    release = []
+    for row in rows:
+        summary, _core, _score = precheck_core_topic(row["title"])
+        if summary is None:
+            release.append((row["link"],))
+    if not release:
+        return 0
+    conn.executemany(
+        "UPDATE articles SET ai_summary = NULL, is_core_topic = NULL, relevance_score = NULL WHERE link = ?",
+        release,
+    )
+    print(f"release_false_prefilters: re-queued {len(release)} article(s) the investor prefilter no longer flags.")
+    return len(release)
 
 
 QUERIES = {
@@ -345,10 +419,45 @@ GENERAL_FEEDS = [
 ]
 
 
-def fetch_query(query):
-    url = FEED_URL.format(q=quote(query))
-    feed = feedparser.parse(url)
-    return feed.entries
+def classify_feed(parsed=None, error=None):
+    """Returns (entries, problem). problem is None when the feed is usable.
+
+    A redirect status with real entries is success -- confirmed live,
+    Latitude Media and Canary Media answer 301 and still return items.
+    HTTP 4xx/5xx, a thrown error, or unreadable XML with nothing to read
+    is a problem. An empty-but-valid feed is not: a narrow Google News
+    query can legitimately match nothing this week."""
+    if error is not None:
+        return [], f"{type(error).__name__}"
+    entries = list(getattr(parsed, "entries", None) or [])
+    status = getattr(parsed, "status", None)
+    if isinstance(status, int) and status >= 400:
+        return entries, f"HTTP {status}"
+    if not entries and getattr(parsed, "bozo", False):
+        exc = getattr(parsed, "bozo_exception", None)
+        name = type(exc).__name__ if exc else "error"
+        return [], f"unreadable feed ({name})"
+    return entries, None
+
+
+def read_feed(url):
+    try:
+        parsed = feedparser.parse(url)
+    except Exception as e:
+        print(f"feed failed {url} ({type(e).__name__}: {e})")
+        return classify_feed(error=e)
+    return classify_feed(parsed)
+
+
+def note_feed(conn, url, source, problem, checked_at):
+    conn.execute(
+        "INSERT INTO feed_status (url, source, ok, detail, checked_at) VALUES (?, ?, ?, ?, ?) "
+        "ON CONFLICT(url) DO UPDATE SET source=excluded.source, ok=excluded.ok, "
+        "detail=excluded.detail, checked_at=excluded.checked_at",
+        (url, source, 0 if problem else 1, problem or "", checked_at),
+    )
+    if problem:
+        print(f"feed problem: {source}: {problem} ({url})")
 
 
 MAX_GENERAL_FEED_AGE_DAYS = 90
@@ -402,12 +511,13 @@ def fetch_general_feeds(conn, now, seen_prefixes, seen_tokens):
     """
     new_count = 0
     for url, category, source_label in GENERAL_FEEDS:
-        try:
-            feed = feedparser.parse(url)
-        except Exception as e:
-            print(f"general feed {url} failed ({type(e).__name__}: {e}), skipping.")
+        entries, problem = read_feed(url)
+        note_feed(conn, url, source_label, problem, now)
+        # A hard failure with nothing to read: skip. Entries alongside a
+        # problem (a 404 that still parsed something) are still saved.
+        if problem and not entries:
             continue
-        for entry in feed.entries:
+        for entry in entries:
             link = entry.get("link")
             if not link:
                 continue
@@ -445,8 +555,23 @@ def fetch_general_feeds(conn, now, seen_prefixes, seen_tokens):
 
 
 def run():
+    previous_timeout = socket.getdefaulttimeout()
+    # A dead feed used to be able to hang the hourly job. 25s is enough for
+    # a healthy RSS response and short enough that one bad host can't use
+    # the whole Actions window. requests.get later in this process passes
+    # its own timeout, so this default only covers feedparser.
+    socket.setdefaulttimeout(25)
+    try:
+        _run()
+    finally:
+        socket.setdefaulttimeout(previous_timeout)
+
+
+def _run():
     conn = get_conn()
+    clean_stored_titles(conn)
     dedupe_existing(conn)
+    release_false_prefilters(conn)
     now = datetime.now(timezone.utc).isoformat()
     new_count = 0
     # Shared across every query AND every general feed, updated as new
@@ -458,7 +583,12 @@ def run():
 
     for category, queries in QUERIES.items():
         for query in queries:
-            entries = fetch_query(query)
+            url = FEED_URL.format(q=quote(query))
+            entries, problem = read_feed(url)
+            note_feed(conn, url, "Google News", problem, now)
+            if problem and not entries:
+                time.sleep(1)
+                continue
             for entry in entries:
                 link = entry.get("link")
                 if not link:

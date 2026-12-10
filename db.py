@@ -17,10 +17,23 @@ CREATE TABLE IF NOT EXISTS runs (
     run_at TEXT PRIMARY KEY,
     new_articles INTEGER NOT NULL
 );
+
+-- One row per feed URL, rewritten every scan. ok=0 means that URL failed
+-- (HTTP error, timeout, unreadable XML). The report mentions it; the scan
+-- still publishes. See scraper.read_feed.
+CREATE TABLE IF NOT EXISTS feed_status (
+    url TEXT PRIMARY KEY,
+    source TEXT,
+    ok INTEGER NOT NULL,
+    detail TEXT,
+    checked_at TEXT NOT NULL
+);
 """
 
 
-def get_conn(path=DB_PATH):
+def get_conn(path=None):
+    if path is None:
+        path = DB_PATH
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
