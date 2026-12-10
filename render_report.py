@@ -7,6 +7,7 @@ from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 from db import get_conn
+from scraper import strip_source_suffix
 
 EASTERN = ZoneInfo("America/New_York")
 
@@ -62,6 +63,11 @@ WATCHLIST = [
 ]
 
 OUT_DIR = "docs"
+# GitHub Pages project site. The embed iframe in EMBED.md uses this origin.
+PAGES_BASE = "https://joshuam0y.github.io/sustainable-ai-weekly-monitor/"
+EMBED_MESSAGE_SOURCE = "sustainable-ai-weekly-monitor"
+EMBED_VISIBLE = 8
+EMBED_PER_CATEGORY = 8
 DISPLAY_WINDOW_DAYS = 30
 NEW_WINDOW_HOURS = 26
 
@@ -192,6 +198,51 @@ def spike_data_is_immature(conn, now):
     return (now - earliest).days < (SPIKE_CURRENT_DAYS + SPIKE_BASELINE_DAYS)
 
 
+def readable_date(dt, now):
+    """Calendar date in Eastern time. Today and Yesterday when the story is
+    that fresh; otherwise 'Dec 9, 2026' (no zero-padded day). Returns
+    (short_label, iso_date, full_label)."""
+    local = dt.astimezone(EASTERN)
+    full = f"{local.strftime('%B')} {local.day}, {local.year}"
+    iso = local.date().isoformat()
+    age_days = (now.astimezone(EASTERN).date() - local.date()).days
+    if age_days == 0:
+        short = "Today"
+    elif age_days == 1:
+        short = "Yesterday"
+    else:
+        short = f"{local.strftime('%b')} {local.day}, {local.year}"
+    return short, iso, full
+
+
+def date_markup(dt, now):
+    """Visible date plus an ISO datetime for filtering and screen readers."""
+    if not dt:
+        return "Unknown date", ""
+    short, iso, full = readable_date(dt, now)
+    hidden = ""
+    if short in ("Today", "Yesterday"):
+        hidden = f'<span class="visually-hidden">, {html_lib.escape(full)}</span>'
+    markup = f'<time datetime="{iso}">{html_lib.escape(short)}{hidden}</time>'
+    return markup, iso
+
+
+def load_feed_problems(conn):
+    exists = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='feed_status'"
+    ).fetchone()
+    if not exists:
+        return []
+    labels = []
+    for row in conn.execute(
+        "SELECT source, detail FROM feed_status WHERE ok = 0 ORDER BY source, detail"
+    ):
+        label = f"{row['source']}: {row['detail']}"
+        if label not in labels:
+            labels.append(label)
+    return labels
+
+
 def summary_stats(rows, now):
     sources = {r["source"] for r in rows if r["source"]}
     # "Days covered" means scan history, not article age -- deliberately
@@ -234,15 +285,14 @@ def top_picks(dated_rows, per_category=5):
     return picks
 
 
-def _article_row_html(row, is_new, dt, is_top_pick):
+def _article_row_html(row, is_new, dt, is_top_pick, now):
     cat = row["category"]
     cat_label = CATEGORY_LABELS.get(cat, cat)
     topic_tag = row["topic_tag"]
     topic_label = TOPIC_TAG_LABELS.get(topic_tag)
+    title = strip_source_suffix(row["title"], row["source"] or "")
     src = html_lib.escape(row["source"] or "Unknown source")
-    local_dt = dt.astimezone(EASTERN) if dt else None
-    date_txt = html_lib.escape(local_dt.strftime("%b %d, %Y")) if local_dt else "Unknown date"
-    date_attr = local_dt.strftime("%Y-%m-%d") if local_dt else ""
+    date_markup_html, date_attr = date_markup(dt, now)
     ai_summary = row["ai_summary"]
     summary_html = f'<span class="row-summary">{html_lib.escape(ai_summary)}</span>' if ai_summary else ""
     new_tag = '<span class="tag tag-new">New</span>' if is_new else ""
@@ -251,7 +301,7 @@ def _article_row_html(row, is_new, dt, is_top_pick):
     top_pick_tag = '<span class="tag tag-toppick">Top pick</span>' if is_top_pick else ""
     topic_chip = f'<span class="topic-chip">{html_lib.escape(topic_label)}</span>' if topic_label else ""
     search_blob = html_lib.escape(
-        (row["title"] + " " + (row["source"] or "") + " " + (ai_summary or "") + " " + (topic_label or "")).lower()
+        (title + " " + (row["source"] or "") + " " + (ai_summary or "") + " " + (topic_label or "")).lower()
     )
 
     return f"""
@@ -260,8 +310,8 @@ def _article_row_html(row, is_new, dt, is_top_pick):
        data-new="{'1' if is_new else '0'}" data-offtopic="{'1' if is_off_topic else '0'}"
        data-toppick="{'1' if is_top_pick else '0'}" data-search="{search_blob}">
       <span class="article-row-body">
-        <span class="article-row-title">{top_pick_tag}{new_tag}{off_topic_tag}{html_lib.escape(row['title'])}</span>
-        <span class="article-row-meta">{src} &middot; {date_txt} &middot; {html_lib.escape(cat_label)}{topic_chip}</span>
+        <span class="article-row-title">{top_pick_tag}{new_tag}{off_topic_tag} {html_lib.escape(title)}</span>
+        <span class="article-row-meta">{src} &middot; {date_markup_html} &middot; {html_lib.escape(cat_label)}{topic_chip}</span>
         {summary_html}
       </span>
     </a>
@@ -275,7 +325,7 @@ STYLE = """
   :root {
     color-scheme: light;
     --bg: #EEF1F6; --surface: #ffffff; --surface-2: #E3E8F1;
-    --ink: #10182B; --ink-dim: #4B5670; --ink-muted: #5F6988;
+    --ink: #10182B; --ink-dim: #4B5670; --ink-muted: #3E4760;
     --border: rgba(16,24,43,0.09); --shadow: 0 1px 2px rgba(16,24,43,.05), 0 10px 26px rgba(16,24,43,.07);
     --accent: #2A4FDE; --accent-bg: rgba(42,79,222,0.10);
     --up: #95470B; --up-bg: rgba(149,71,11,0.12);
@@ -285,7 +335,7 @@ STYLE = """
     :root:not([data-theme="light"]) {
       color-scheme: dark;
       --bg: #0A0F1C; --surface: #171F35; --surface-2: #212B45;
-      --ink: #E9EDF7; --ink-dim: #AEB7CC; --ink-muted: #8D98B2;
+      --ink: #E9EDF7; --ink-dim: #AEB7CC; --ink-muted: #C5CCDC;
       --border: rgba(255,255,255,0.08); --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.4);
       --accent: #7C97FF; --accent-bg: rgba(124,151,255,0.16);
       --up: #EF9758; --up-bg: rgba(239,151,88,0.16);
@@ -295,7 +345,7 @@ STYLE = """
   :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #0A0F1C; --surface: #171F35; --surface-2: #212B45;
-    --ink: #E9EDF7; --ink-dim: #AEB7CC; --ink-muted: #8D98B2;
+    --ink: #E9EDF7; --ink-dim: #AEB7CC; --ink-muted: #C5CCDC;
     --border: rgba(255,255,255,0.08); --shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.4);
     --accent: #7C97FF; --accent-bg: rgba(124,151,255,0.16);
     --up: #EF9758; --up-bg: rgba(239,151,88,0.16);
@@ -312,6 +362,10 @@ STYLE = """
   h1, h2, .brand { font-family: 'Manrope', 'Source Sans 3', sans-serif; }
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+  }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
 
   header.site {
@@ -420,7 +474,14 @@ STYLE = """
     vertical-align: middle;
   }
 
-  .empty-state { text-align: center; padding: 60px 20px; color: var(--ink-muted); font-size: 15px; flex-shrink: 0; }
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--ink-dim); font-size: 15px; flex-shrink: 0; }
+  .empty-state p { margin: 0; }
+  .empty-state button {
+    margin-top: 14px; background: var(--surface); color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .empty-state button:hover { background: var(--accent-bg); }
+  .feed-problems { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-dim); }
   footer.site-footer {
     margin: 18px 0 4px; padding-top: 16px; border-top: 1px solid var(--border);
     font-size: 13px; color: var(--ink-muted); line-height: 1.6; flex-shrink: 0;
@@ -535,27 +596,36 @@ function applyFilters() {
     pill.classList.toggle('empty', dead);
   });
 
-  document.getElementById('resultCount').textContent = visible + ' shown';
+  var message = visible + ' shown';
+  if (visible === 0 && document.querySelector('.article-row')) {
+    message = '0 shown. Nothing matches these filters.';
+  }
+  document.getElementById('resultCount').textContent = message;
   const empty = document.getElementById('emptyState');
   if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
 }
 
 document.addEventListener('DOMContentLoaded', function () {
   initTheme();
+  function markPressed(selector, attr, value) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      var on = el.dataset[attr] === value;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   document.querySelectorAll('.type-tab').forEach(function (tab) {
     tab.addEventListener('click', function () {
-      document.querySelectorAll('.type-tab').forEach(function (p) { p.classList.remove('on'); });
-      tab.classList.add('on');
       activeCategory = tab.dataset.category;
+      markPressed('.type-tab', 'category', activeCategory);
       applyFilters();
     });
   });
   document.querySelectorAll('.topic-pill').forEach(function (pill) {
     pill.addEventListener('click', function () {
       if (pill.classList.contains('empty')) return;  // would return nothing
-      document.querySelectorAll('.topic-pill').forEach(function (p) { p.classList.remove('on'); });
-      pill.classList.add('on');
       activeTopicTag = pill.dataset.topictag;
+      markPressed('.topic-pill', 'topictag', activeTopicTag);
       applyFilters();
     });
   });
@@ -564,14 +634,278 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('onlyNew').addEventListener('change', applyFilters);
   document.getElementById('onlyTopPicks').addEventListener('change', applyFilters);
   document.getElementById('showOffTopic').addEventListener('change', applyFilters);
+  var clearBtn = document.getElementById('clearFilters');
+  if (clearBtn) clearBtn.addEventListener('click', function () {
+    document.getElementById('searchBox').value = '';
+    document.getElementById('dateFilter').value = '';
+    document.getElementById('onlyNew').checked = false;
+    document.getElementById('onlyTopPicks').checked = false;
+    document.getElementById('showOffTopic').checked = false;
+    activeCategory = 'all';
+    activeTopicTag = 'all';
+    markPressed('.type-tab', 'category', 'all');
+    markPressed('.topic-pill', 'topictag', 'all');
+    applyFilters();
+  });
   applyFilters();
 });
 </script>
 """
 
 
-def render():
-    conn = get_conn()
+def select_embed_rows(dated_rows, per_category=EMBED_PER_CATEGORY):
+    """Newest on-topic stories, capped per category so each chip has items
+    and the default All view is still the latest news overall."""
+    chosen = []
+    counts = {cat: 0 for cat in CATEGORY_ORDER}
+    for dt, row, is_new in dated_rows:
+        if row["is_core_topic"] == 0:
+            continue
+        cat = row["category"]
+        if cat not in counts or counts[cat] >= per_category:
+            continue
+        counts[cat] += 1
+        chosen.append((dt, row, is_new))
+    return chosen
+
+
+def _embed_item_html(row, is_new, dt, now, hidden):
+    title = strip_source_suffix(row["title"], row["source"] or "")
+    date_html, _iso = date_markup(dt, now)
+    summary = row["ai_summary"] or ""
+    if summary.startswith("Pre-filtered:"):
+        summary = ""
+    summary_html = f'<span class="embed-summary">{html_lib.escape(summary)}</span>' if summary else ""
+    # The widget is already "the latest", so a New badge on every row is noise.
+    hidden_attr = " hidden" if hidden else ""
+    src = html_lib.escape(row["source"] or "Unknown source")
+    cat = row["category"]
+    cat_label = CATEGORY_LABELS.get(cat, cat)
+    return f"""
+    <li class="embed-item" data-category="{html_lib.escape(cat)}"{hidden_attr}>
+      <a href="{html_lib.escape(row['link'], quote=True)}" target="_blank" rel="noopener">
+        <span class="embed-title">{html_lib.escape(title)}</span>
+        <span class="embed-meta">{src} &middot; {date_html} &middot; {html_lib.escape(cat_label)}</span>
+        {summary_html}
+      </a>
+    </li>"""
+
+
+def format_scan_time(run_at):
+    parsed = parse_dt(run_at, None) if run_at else None
+    if parsed is None:
+        return "Not scanned yet", ""
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    local = parsed.astimezone(EASTERN)
+    hour = int(local.strftime("%I"))
+    label = (
+        f"{local.strftime('%B')} {local.day}, {local.year}, "
+        f"{hour}:{local.strftime('%M')} {local.strftime('%p')} ET"
+    )
+    return label, local.isoformat()
+
+
+EMBED_STYLE = """
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #1b1b1b; }
+  body {
+    font-family: "Open Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.45; padding: 2px 2px 8px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .embed { border-top: 3px solid #C8102E; padding-top: 12px; }
+  .embed-header { margin: 0 0 12px; }
+  .embed h1 { font-size: 20px; line-height: 1.25; font-weight: 700; margin: 0; color: #111; }
+  .embed-updated { margin: 4px 0 0; font-size: 13px; color: #3E4760; }
+  .embed-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .embed-chip {
+    appearance: none; border: 1px solid #d0d0d0; background: #fff; color: #1b1b1b;
+    border-radius: 999px; padding: 6px 12px; min-height: 40px; font: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer; line-height: 1.2;
+  }
+  .embed-chip:hover { border-color: #C8102E; color: #C8102E; }
+  .embed-chip.on { background: #C8102E; border-color: #C8102E; color: #fff; }
+  .embed-chip.on:hover { color: #fff; }
+  .embed-chip:focus-visible, .embed-item a:focus-visible, .embed-all:focus-visible {
+    outline: 2px solid #C8102E; outline-offset: 2px;
+  }
+  .embed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .embed-item a {
+    display: block; text-decoration: none; color: inherit; background: #fff;
+    border: 1px solid #e4e4e4; border-radius: 8px; padding: 10px 12px;
+  }
+  .embed-item a:hover { border-color: #C8102E; }
+  .embed-title { display: block; font-weight: 700; font-size: 16px; line-height: 1.35; color: #111; overflow-wrap: anywhere; }
+  .embed-meta { display: block; margin-top: 4px; font-size: 13px; color: #3E4760; font-weight: 600; }
+  .embed-summary {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #333; font-weight: 400;
+  }
+  .embed-empty { margin: 8px 0 4px; color: #3E4760; font-size: 15px; }
+  .embed-more { margin: 14px 0 0; }
+  .embed-all { color: #C8102E; font-weight: 700; text-underline-offset: 3px; }
+  .embed-all:hover { color: #8a1022; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  @media (max-width: 480px) {
+    body { padding: 0 0 8px; }
+    .embed-title { font-size: 16px; }
+  }
+</style>
+"""
+
+EMBED_SCRIPT = """
+<script>
+(function () {
+  var SOURCE = "__SOURCE__";
+  var DEFAULT_LIMIT = __LIMIT__;
+  var params = new URLSearchParams(window.location.search);
+  var limit = parseInt(params.get("n"), 10);
+  if (!isFinite(limit) || limit < 1) limit = DEFAULT_LIMIT;
+  if (limit > 20) limit = 20;
+  var allowed = { all: 1, northeastern: 1, scope3_ai_audit: 1, scope3_cloud: 1, conversation: 1 };
+  var active = params.get("category");
+  if (!allowed[active]) active = "all";
+
+  var items = Array.prototype.slice.call(document.querySelectorAll(".embed-item"));
+  var empty = document.getElementById("embedEmpty");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".embed-chip"));
+  var lastHeight = 0;
+
+  function measure() {
+    // The list's own height, not the document. documentElement.scrollHeight
+    // grows to fill the iframe, so posting it makes the parent add a couple
+    // of pixels, which makes the next measurement taller, forever.
+    var main = document.querySelector("main");
+    if (!main) return Math.ceil(document.body.scrollHeight);
+    var box = main.getBoundingClientRect().height;
+    var cs = window.getComputedStyle(document.body);
+    var extra = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0)
+      + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    return Math.ceil(box + extra);
+  }
+
+  function publish() {
+    if (!window.parent || window.parent === window) return;
+    var height = measure();
+    if (height === lastHeight) return;
+    lastHeight = height;
+    window.parent.postMessage({ source: SOURCE, kind: "height", height: height }, "*");
+  }
+
+  function apply() {
+    var shown = 0;
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var ok = active === "all" || item.getAttribute("data-category") === active;
+      var show = ok && shown < limit;
+      item.hidden = !show;
+      if (show) shown++;
+    }
+    if (empty) empty.hidden = shown !== 0;
+    for (var j = 0; j < chips.length; j++) {
+      var on = chips[j].getAttribute("data-category") === active;
+      chips[j].classList.toggle("on", on);
+      chips[j].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    lastHeight = 0;
+    publish();
+  }
+
+  for (var k = 0; k < chips.length; k++) {
+    chips[k].addEventListener("click", function () {
+      active = this.getAttribute("data-category");
+      apply();
+    });
+  }
+
+  apply();
+  window.addEventListener("resize", function () { lastHeight = 0; publish(); });
+  window.addEventListener("load", function () { lastHeight = 0; publish(); });
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { publish(); }).observe(document.documentElement);
+  }
+})();
+</script>
+"""
+
+
+def render_embed(dated_rows, now, run_at):
+    chosen = select_embed_rows(dated_rows)
+    items = []
+    for index, (dt, row, is_new) in enumerate(chosen):
+        items.append(_embed_item_html(row, is_new, dt, now, hidden=index >= EMBED_VISIBLE))
+
+    chips = []
+    chip_defs = [("all", "All")] + [(cat, CATEGORY_LABELS[cat]) for cat in CATEGORY_ORDER]
+    # Shorter chip labels so they fit a narrow column on a phone.
+    chip_labels = {
+        "all": "All",
+        "northeastern": "Northeastern",
+        "scope3_ai_audit": "Scope 3 AI audits",
+        "scope3_cloud": "Scope 3 cloud",
+        "conversation": "Conversation",
+    }
+    for key, _label in chip_defs:
+        pressed = "true" if key == "all" else "false"
+        on = " on" if key == "all" else ""
+        chips.append(
+            f'<button type="button" class="embed-chip{on}" data-category="{key}" '
+            f'aria-pressed="{pressed}">{html_lib.escape(chip_labels[key])}</button>'
+        )
+
+    if chosen:
+        empty_attr = " hidden"
+        empty_text = "No recent stories in this category."
+    else:
+        empty_attr = ""
+        empty_text = "No stories yet. Check back after the next hourly scan."
+
+    updated_label, updated_iso = format_scan_time(run_at)
+    if updated_iso:
+        updated_html = f'<time datetime="{html_lib.escape(updated_iso)}">{html_lib.escape(updated_label)}</time>'
+    else:
+        updated_html = html_lib.escape(updated_label)
+
+    script = EMBED_SCRIPT.replace("__SOURCE__", EMBED_MESSAGE_SOURCE).replace("__LIMIT__", str(EMBED_VISIBLE))
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sustainable AI news</title>
+{EMBED_STYLE}
+</head>
+<body>
+  <main class="embed">
+    <header class="embed-header">
+      <h1>Sustainable AI news</h1>
+      <p class="embed-updated">Updated {updated_html}</p>
+    </header>
+    <p class="visually-hidden">Article links open in a new tab. Choose a category to filter this list.</p>
+    <div class="embed-chips" role="group" aria-label="Category">{"".join(chips)}</div>
+    <ul class="embed-list">{"".join(items)}</ul>
+    <p class="embed-empty" id="embedEmpty"{empty_attr}>{empty_text}</p>
+    <p class="embed-more"><a class="embed-all" href="index.html" target="_blank" rel="noopener">See all news</a></p>
+  </main>
+{script}
+</body>
+</html>
+"""
+
+
+def render(out_dir=None, db_path=None):
+    if out_dir is None:
+        out_dir = OUT_DIR
+    conn = get_conn(db_path)
     now = datetime.now(timezone.utc)
     since = now - timedelta(days=DISPLAY_WINDOW_DAYS)
     rows = load_articles(conn, since)
@@ -611,36 +945,50 @@ def render():
     spikes = spike_orgs(conn, now)
     stats = summary_stats(rows, now)
 
-    type_tabs = f'<button type="button" class="type-tab on" data-category="all">All<span class="count">{visible_total}</span></button>'
+    type_tabs = (
+        f'<button type="button" class="type-tab on" data-category="all" aria-pressed="true">'
+        f'All<span class="count">{visible_total}</span></button>'
+    )
     for cat in CATEGORY_ORDER:
         label = CATEGORY_LABELS.get(cat, cat)
         type_tabs += (
-            f'<button type="button" class="type-tab" data-category="{cat}">'
+            f'<button type="button" class="type-tab" data-category="{cat}" aria-pressed="false">'
             f'{html_lib.escape(label)}<span class="count">{counts.get(cat, 0)}</span></button>'
         )
 
     active_topic_tags = [tag for tag in TOPIC_TAG_ORDER if topic_counts.get(tag)]
     topic_pills_html = ""
     if active_topic_tags:
-        pills = ['<button type="button" class="topic-pill on" data-topictag="all">All topics</button>']
+        pills = [
+            '<button type="button" class="topic-pill on" data-topictag="all" aria-pressed="true">All topics</button>'
+        ]
         for tag in active_topic_tags:
             label = TOPIC_TAG_LABELS[tag]
             pills.append(
-                f'<button type="button" class="topic-pill" data-topictag="{tag}">'
+                f'<button type="button" class="topic-pill" data-topictag="{tag}" aria-pressed="false">'
                 f'{html_lib.escape(label)}<span class="count">{topic_counts[tag]}</span></button>'
             )
-        topic_pills_html = f'<div class="topic-pills">{"".join(pills)}</div>'
+        topic_pills_html = (
+            f'<div class="topic-pills" role="group" aria-label="Topic">{"".join(pills)}</div>'
+        )
 
     rows_html = "".join(
-        _article_row_html(row, is_new, dt, row["link"] in top_pick_links) for dt, row, is_new in dated_rows
+        _article_row_html(row, is_new, dt, row["link"] in top_pick_links, now)
+        for dt, row, is_new in dated_rows
     )
     empty_state = (
         '<div class="empty-state" id="emptyState" style="display:none">'
-        "No articles match these filters right now &mdash; try clearing the search or picking a different category."
+        "<p>Nothing matches these filters.</p>"
+        '<button type="button" id="clearFilters">Clear filters</button>'
         "</div>"
     )
     if not rows:
-        empty_state = '<div class="empty-state" id="emptyState">No articles tracked yet &mdash; check back after the next scheduled scan.</div>'
+        empty_state = (
+            '<div class="empty-state" id="emptyState">'
+            "<p>No stories yet. The monitor checks Google News and the Northeastern feeds every hour. "
+            "The first articles show up after the next scan.</p>"
+            "</div>"
+        )
 
     spike_html = ""
     if spikes:
@@ -686,6 +1034,16 @@ def render():
         generated_at = parsed.strftime("%B %-d, %Y at %-I:%M %p UTC") if parsed else run_at
     generated_at = html_lib.escape(generated_at)
 
+    feed_labels = load_feed_problems(conn)
+    feed_html = ""
+    if feed_labels:
+        items = "".join(f"<li>{html_lib.escape(label)}</li>" for label in feed_labels)
+        feed_html = f"""
+        <h2>Feed check</h2>
+        <p class="spike-hint">A source did not respond on the last scan. Stories already collected are still listed.</p>
+        <ul class="feed-problems">{items}</ul>
+        """
+
     out_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -707,12 +1065,14 @@ def render():
   <div class="layout">
     <aside class="sidebar">
       <h2>Search</h2>
-      <input type="text" id="searchBox" class="side-search" placeholder="Title, source, summary...">
+      <label class="visually-hidden" for="searchBox">Search title, source, or summary</label>
+      <input type="text" id="searchBox" class="side-search" placeholder="Title, source, summary..."
+        aria-label="Search title, source, or summary">
       <label class="side-toggle"><input type="checkbox" id="onlyNew"> Only new since last check</label>
       <label class="side-toggle"><input type="checkbox" id="onlyTopPicks"> Top 5 picks per category only</label>
       <label class="side-toggle"><input type="checkbox" id="showOffTopic"> Show off-topic mentions too</label>
       <h2>Filter by date</h2>
-      <select id="dateFilter" class="side-select">
+      <select id="dateFilter" class="side-select" aria-label="Filter by date">
         <option value="">All time</option>
         <option value="{today_str}">Today</option>
         <option value="{d3_str}">Last 3 days</option>
@@ -720,6 +1080,7 @@ def render():
       </select>
       {spike_html}
       {stats_html}
+      {feed_html}
       <div class="sidebar-footer">
         Sources: Google News, Data Center Dynamics, Northeastern Global News. Gemini re-checks each
         article's actual content to place it in the right category and score its relevance, not just
@@ -730,9 +1091,9 @@ def render():
     </aside>
     <main class="main">
       {HOW_TO_HTML}
-      <div class="type-tabs">{type_tabs}</div>
+      <div class="type-tabs" role="group" aria-label="Category">{type_tabs}</div>
       {topic_pills_html}
-      <div id="resultCount"></div>
+      <div id="resultCount" aria-live="polite"></div>
       <div class="article-list">{rows_html}</div>
       {empty_state}
       <footer class="site-footer">Automatically refreshed on a schedule via GitHub Actions.</footer>
@@ -742,9 +1103,12 @@ def render():
 </body></html>
 """
 
-    os.makedirs(OUT_DIR, exist_ok=True)
-    with open(os.path.join(OUT_DIR, "index.html"), "w") as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w") as f:
         f.write(out_html)
+    embed_html = render_embed(dated_rows, now, run_at)
+    with open(os.path.join(out_dir, "embed.html"), "w") as f:
+        f.write(embed_html)
 
     conn.close()
     print(f"Rendered report with {len(rows)} articles ({new_count} new)")

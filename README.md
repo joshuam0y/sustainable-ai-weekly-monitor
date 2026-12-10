@@ -4,8 +4,11 @@ Part II of the Sustainable AI project: an automated program that performs the
 same kind of research done manually in Part I, on a recurring basis, so the
 findings stay current without anyone re-running the research by hand.
 
-**Live report:** published via GitHub Pages once enabled (Settings → Pages →
-source: `main` / `docs`).
+**Live report:** [https://joshuam0y.github.io/sustainable-ai-weekly-monitor/](https://joshuam0y.github.io/sustainable-ai-weekly-monitor/)
+
+**Embed on another site:** a compact version of the same feed is at
+[embed.html](https://joshuam0y.github.io/sustainable-ai-weekly-monitor/embed.html).
+The paste-ready Divi snippet is in [EMBED.md](EMBED.md).
 
 ## What it does
 
@@ -85,11 +88,18 @@ Every hour, a GitHub Actions workflow:
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scraper.py         # pulls new articles into monitor.db
-.venv/bin/python render_report.py   # rebuilds docs/index.html
+.venv/bin/python render_report.py   # rebuilds docs/index.html and docs/embed.html
 ```
 
 Set `GEMINI_API_KEY` in the environment to enable AI summaries; without it,
 the scraper still runs, it just skips the summary step.
+
+```bash
+python3 tests/test_sample_pipeline.py
+```
+
+That test uses a temporary database and sample headlines. It does not call
+Gemini and it does not write to `monitor.db`.
 
 ## One-time setup
 
@@ -98,6 +108,83 @@ the scraper still runs, it just skips the summary step.
   (Settings → Secrets and variables → Actions).
 - Enable GitHub Pages (Settings → Pages → Source: GitHub Actions).
 
+## Handover
+
+For whoever looks after this next. The hourly job is the whole product: it
+checks out this repo, scrapes, renders, commits `monitor.db` plus the two
+HTML files, and deploys the `docs/` folder to GitHub Pages. Do not edit
+`docs/index.html`, `docs/embed.html`, or `monitor.db` by hand. The next scan
+overwrites them.
+
+### How a scan works
+
+1. `scraper.py` reads Google News RSS queries (`QUERIES`) and the direct
+   site feeds (`GENERAL_FEEDS`). A feed that times out, returns an HTTP
+   error, or is unreadable is skipped. The run still publishes, and the
+   report sidebar lists the failed source under "Feed check".
+2. New headlines are keyword-gated, then deduped against stories already
+   stored (same opening, or a high overlap of the meaningful words).
+3. Obvious stock-roundup headlines are marked off-topic without an API call.
+   Everything else is left for Gemini.
+4. `ai_summary.py` asks Gemini to pick the category, say whether it is
+   really on topic, score it, tag a theme, and write one sentence. Off-topic
+   rows stay in the database and stay hidden unless someone turns on
+   "Show off-topic mentions too" on the full report.
+5. `render_report.py` writes the full report and the embed widget.
+
+### Add a keyword or a feed
+
+Both lists are at the top of `scraper.py`.
+
+- **Google News search.** Add a string to the right list in `QUERIES`.
+  The keys are the four buckets: `northeastern`, `scope3_ai_audit`,
+  `scope3_cloud`, `conversation`. Keep the query specific. A vague query
+  mostly adds headlines the keyword gate or Gemini then has to throw out.
+- **A publisher's own feed.** Append a tuple to `GENERAL_FEEDS`:
+  `(rss_url, category, "Source label")`. Use a category key from the list
+  above. Northeastern's own feeds use an OR keyword rule (environment or
+  AI). Every other feed requires both.
+- **What counts as on-topic before Gemini.** `ENVIRONMENTAL_KEYWORDS` and
+  `AI_KEYWORDS` in the same file. A direct-site headline has to match these
+  or it is not stored.
+
+Save the file on `main` (or merge a pull request). The next hourly run picks
+it up. To run sooner: Actions → Hourly sustainability scan → Run workflow.
+
+### Secret
+
+The workflow reads one repository secret, by name: `GEMINI_API_KEY`.
+
+Add it under Settings → Secrets and variables → Actions. It is a free key
+from [Google AI Studio](https://aistudio.google.com/apikey). No credit card.
+If the secret is missing, the scrape and the report still run; new articles
+just wait without a summary, category correction, or relevance score.
+
+Do not put the key in a file, a commit, or the workflow YAML. The workflow
+already passes it as `secrets.GEMINI_API_KEY`.
+
+### Embed it on the Incubator site
+
+The Student Pathway page already embeds the Courses & Programs finder with
+an iframe inside a Divi Code module. This feed works the same way. The widget
+shows the latest stories, category chips, and a "See all news" link to the
+full report. Paste the snippet from [EMBED.md](EMBED.md) into a Code module
+(not a Text module). That file has the Divi 4 and Divi 5 notes.
+
+Widget address, once this is merged and the hourly job has run once:
+
+`https://joshuam0y.github.io/sustainable-ai-weekly-monitor/embed.html`
+
+### When something looks wrong
+
+| What you see | What to do |
+|---|---|
+| Sidebar says a feed failed | Open `GENERAL_FEEDS` or the Google News query and fix the URL. Older stories stay listed. |
+| The same story appears twice | Titles are compared on the first 50 characters and on overlapping words. A genuinely different headline is kept. |
+| A stock-tip headline is in the list | It should be rare. The off-topic toggle shows what was hidden. Do not delete rows from `monitor.db`. |
+| The embed is blank on the WordPress page | Confirm the Code module saved the iframe. View the published page, not only the builder preview. |
+| Scheduled runs stop | GitHub pauses scheduled workflows after 60 days without a commit. Open Actions and run the workflow once. |
+
 ## Files
 
 | File | Purpose |
@@ -105,5 +192,7 @@ the scraper still runs, it just skips the summary step.
 | `db.py` | SQLite schema + connection helper |
 | `scraper.py` | Pulls Google News RSS results, dedupes, categorizes |
 | `ai_summary.py` | Headline-based AI summaries + on-topic classification via Gemini |
-| `render_report.py` | Builds the static HTML report in `docs/` |
+| `render_report.py` | Builds `docs/index.html` and the embeddable `docs/embed.html` |
+| `EMBED.md` | The Divi Code module snippet for the Incubator site |
+| `tests/test_sample_pipeline.py` | Sample-data checks for dedupe, feeds, dates, and the embed page |
 | `.github/workflows/hourly.yml` | Scheduled scrape + render + publish |

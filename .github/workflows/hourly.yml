@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add monitor.db docs/index.html
+          git add monitor.db docs/index.html docs/embed.html
           git diff --cached --quiet && exit 0
           git commit -m "Automated scan update"
           # Confirmed in production: a manually-triggered run landing 19s
