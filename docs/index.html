@@ -201,7 +201,7 @@
     <div>
       <h1 class="brand">Sustainable AI Weekly Monitor</h1>
       <p class="tagline">AI &amp; sustainability news, Scope 3 audits, and cloud carbon reporting &mdash; updated hourly.</p>
-      <div class="header-meta">Last updated December 17, 2026 at 2:58 AM UTC</div>
+      <div class="header-meta">Last updated December 17, 2026 at 9:26 AM UTC</div>
     </div>
     <button type="button" class="theme-toggle" id="themeToggle">Switch to dark</button>
   </header>
@@ -217,9 +217,9 @@
       <h2>Filter by date</h2>
       <select id="dateFilter" class="side-select" aria-label="Filter by date">
         <option value="">All time</option>
-        <option value="2026-12-16">Today</option>
-        <option value="2026-12-13">Last 3 days</option>
-        <option value="2026-12-09">Last 7 days</option>
+        <option value="2026-12-17">Today</option>
+        <option value="2026-12-14">Last 3 days</option>
+        <option value="2026-12-10">Last 7 days</option>
       </select>
       
         <h2>Unusual this week</h2>
@@ -227,11 +227,11 @@
         
       
         <h2>At a glance</h2>
-        <div class="stat-line"><span>Articles tracked</span><b>1247</b></div>
-        <div class="stat-line"><span>Sources</span><b>616</b></div>
+        <div class="stat-line"><span>Articles tracked</span><b>1254</b></div>
+        <div class="stat-line"><span>Sources</span><b>618</b></div>
         <div class="stat-line"><span>Days covered</span><b>29</b></div>
-        <div class="stat-line"><span>New since last check</span><b>71</b></div>
-        <div class="stat-line"><span>Flagged off-topic</span><b>253</b></div>
+        <div class="stat-line"><span>New since last check</span><b>44</b></div>
+        <div class="stat-line"><span>Flagged off-topic</span><b>254</b></div>
       
       <div class="sidebar-footer">
         Sources: Google News, Data Center Dynamics, Northeastern Global News. Gemini re-checks each
@@ -249,18 +249,51 @@
   <span class="how-to-item"><span class="how-to-num">3</span>Sidebar: search, date, top picks, off-topic reveal</span>
 </div>
 
-      <div class="type-tabs" role="group" aria-label="Category"><button type="button" class="type-tab on" data-category="all" aria-pressed="true">All<span class="count">994</span></button><button type="button" class="type-tab" data-category="northeastern" aria-pressed="false">Northeastern Mentions<span class="count">7</span></button><button type="button" class="type-tab" data-category="scope3_ai_audit" aria-pressed="false">Scope 3 AI Audits<span class="count">9</span></button><button type="button" class="type-tab" data-category="scope3_cloud" aria-pressed="false">Scope 3 Cloud Emissions<span class="count">48</span></button><button type="button" class="type-tab" data-category="conversation" aria-pressed="false">General Conversation<span class="count">930</span></button></div>
-      <div class="topic-pills" role="group" aria-label="Topic"><button type="button" class="topic-pill on" data-topictag="all" aria-pressed="true">All topics</button><button type="button" class="topic-pill" data-topictag="grid_energy" aria-pressed="false">Grid &amp; Energy Demand<span class="count">341</span></button><button type="button" class="topic-pill" data-topictag="emissions_disclosure" aria-pressed="false">Emissions Disclosure &amp; Audit<span class="count">33</span></button><button type="button" class="topic-pill" data-topictag="renewable_policy" aria-pressed="false">Renewable Sourcing &amp; Policy<span class="count">32</span></button><button type="button" class="topic-pill" data-topictag="water_cooling" aria-pressed="false">Water &amp; Cooling<span class="count">122</span></button><button type="button" class="topic-pill" data-topictag="hardware_efficiency" aria-pressed="false">Hardware &amp; Efficiency<span class="count">102</span></button><button type="button" class="topic-pill" data-topictag="community_political" aria-pressed="false">Community &amp; Political Response<span class="count">189</span></button><button type="button" class="topic-pill" data-topictag="corporate_strategy" aria-pressed="false">Corporate Strategy &amp; Reporting<span class="count">171</span></button></div>
+      <div class="type-tabs" role="group" aria-label="Category"><button type="button" class="type-tab on" data-category="all" aria-pressed="true">All<span class="count">1000</span></button><button type="button" class="type-tab" data-category="northeastern" aria-pressed="false">Northeastern Mentions<span class="count">7</span></button><button type="button" class="type-tab" data-category="scope3_ai_audit" aria-pressed="false">Scope 3 AI Audits<span class="count">9</span></button><button type="button" class="type-tab" data-category="scope3_cloud" aria-pressed="false">Scope 3 Cloud Emissions<span class="count">48</span></button><button type="button" class="type-tab" data-category="conversation" aria-pressed="false">General Conversation<span class="count">936</span></button></div>
+      <div class="topic-pills" role="group" aria-label="Topic"><button type="button" class="topic-pill on" data-topictag="all" aria-pressed="true">All topics</button><button type="button" class="topic-pill" data-topictag="grid_energy" aria-pressed="false">Grid &amp; Energy Demand<span class="count">344</span></button><button type="button" class="topic-pill" data-topictag="emissions_disclosure" aria-pressed="false">Emissions Disclosure &amp; Audit<span class="count">33</span></button><button type="button" class="topic-pill" data-topictag="renewable_policy" aria-pressed="false">Renewable Sourcing &amp; Policy<span class="count">32</span></button><button type="button" class="topic-pill" data-topictag="water_cooling" aria-pressed="false">Water &amp; Cooling<span class="count">123</span></button><button type="button" class="topic-pill" data-topictag="hardware_efficiency" aria-pressed="false">Hardware &amp; Efficiency<span class="count">103</span></button><button type="button" class="topic-pill" data-topictag="community_political" aria-pressed="false">Community &amp; Political Response<span class="count">189</span></button><button type="button" class="topic-pill" data-topictag="corporate_strategy" aria-pressed="false">Corporate Strategy &amp; Reporting<span class="count">172</span></button></div>
       <div id="resultCount" aria-live="polite"></div>
       <div class="article-list">
+    <a class="article-row" href="https://www.datacenterdynamics.com/en/marketwatch/why-modern-dcim-is-the-foundation-for-ai-ready-data-centers/" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-17"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="sponsored: why modern dcim is the foundation for ai-ready data centers data center dynamics modern dcim platforms integrate and normalize data center operational data to help operators manage increased ai power and cooling demands. hardware &amp; efficiency">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> Sponsored: Why modern DCIM is the foundation for AI-ready data centers</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-17">Today<span class="visually-hidden">, December 17, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="row-summary">Modern DCIM platforms integrate and normalize data center operational data to help operators manage increased AI power and cooling demands.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPdlVOUFJiU1FMSkhRc0c0TWpUNVhpQk5pdFVFT3ZqNl9iV1VwMkluaEhfTFVHbVMwTGMyQUhuWmw4Zmt6bmpqLWNtZzVUc2Y3YzNfZlF3SnBtd3dyVDM5Njk3N0hoa2wwemdqUWVGX2xMc0V6OEtGNnBYaFEwOTZMMllsNnpmWTBWZS1wRVgwQkd3RWhHVmtZNWp0MEpVa28?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="" data-date="2026-12-17"
+       data-new="1" data-offtopic="1"
+       data-toppick="0" data-search="esg.ai ceo nick miller on esg rating optimization &amp; simulations with esg news’ matt bird esg news esg.ai ceo nick miller discusses esg rating optimization and simulations with esg news&#x27; matt bird. ">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> ESG.AI CEO Nick Miller on ESG Rating Optimization &amp; Simulations with ESG News’ Matt Bird</span>
+        <span class="article-row-meta">ESG News &middot; <time datetime="2026-12-17">Today<span class="visually-hidden">, December 17, 2026</span></time> &middot; General Conversation</span>
+        <span class="row-summary">ESG.AI CEO Nick Miller discusses ESG rating optimization and simulations with ESG News&#x27; Matt Bird.</span>
+      </span>
+    </a>
+    
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOZ18wNFRlQkV2T2JrMjBiaS1BdmFHN1V0UHF1ZjJSNnBIUTVvLUhhN1pOZjhMOFIta1hBZTFnNTJrTko1STFpUnJNdlBzOU0xWl92Vl9kSmlPTzkxSzRXdllsS3N6b0NnMEJVZUlabkJlZW9EOTliWmJjLV9aTFF5UEdqX1dJNjFUZkF5anNGRnhCM28wYVoxYmFqMlNYeVFVZ3p2MmFUUUFQRXU4c003NkhxSllfVnFhV0VfbjAtZw?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-16"
        data-new="1" data-offtopic="0"
        data-toppick="0" data-search="rethinking ai infrastructure: why energy efficiency and data sovereignty matter australian manufacturing the article discusses the need to rethink ai infrastructure by focusing on energy efficiency and data sovereignty. hardware &amp; efficiency">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Rethinking AI infrastructure: Why energy efficiency and data sovereignty matter</span>
-        <span class="article-row-meta">Australian Manufacturing &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="article-row-meta">Australian Manufacturing &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">The article discusses the need to rethink AI infrastructure by focusing on energy efficiency and data sovereignty.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1WNHp5aTFWRGVsN3pQYU5pUXRnZG9yV2tuQUpoMy1rV083TWVRNVh0VmZWdFJyZUZOOTVvN2h6WHJPTzRXMVVXdjlGMHZRYzN0UVZxUUNZa1BndWNZSVZGdWtvQWVod0h4cmNLLTJB0gFyQVVfeXFMTjRaQVpoOG9JMkdfOGRJUjFtTTdWNVM1YldpdTlzdjlxSGlGbHJ2bEVDdUd1VThwc1pVM3M5MUFrU29zMHUxSnhGbGZBN2F2bm5vWUlocG5hbWptOEg3TVFMYUlTVDBNa3VUeW1vU3JVYzV3?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-16"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="[global pharma leadership voices] sustainability: bridging innovation and the future in the age of ai korea biomedical review global pharma leaders discuss how artificial intelligence can drive sustainable innovation for future industry growth. corporate strategy &amp; reporting">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> [Global Pharma Leadership Voices] Sustainability: Bridging innovation and the future in the age of AI</span>
+        <span class="article-row-meta">Korea Biomedical Review &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="row-summary">Global pharma leaders discuss how artificial intelligence can drive sustainable innovation for future industry growth.</span>
       </span>
     </a>
     
@@ -270,7 +303,7 @@
        data-toppick="0" data-search="ai could increase global emissions by 11% by 2040, study finds phys.org a study finds that artificial intelligence could increase global carbon emissions by 11 percent by the year 2040. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> AI could increase global emissions by 11% by 2040, study finds</span>
-        <span class="article-row-meta">Phys.org &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">Phys.org &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">A study finds that artificial intelligence could increase global carbon emissions by 11 percent by the year 2040.</span>
       </span>
     </a>
@@ -281,7 +314,7 @@
        data-toppick="0" data-search="fletes rgc bets on service, ai and sustainability to grow mexico business news fletes rgc is leveraging service, artificial intelligence, and sustainability strategies to drive business growth. corporate strategy &amp; reporting">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Fletes RGC Bets on Service, AI and Sustainability to Grow</span>
-        <span class="article-row-meta">Mexico Business News &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-meta">Mexico Business News &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">Fletes RGC is leveraging service, artificial intelligence, and sustainability strategies to drive business growth.</span>
       </span>
     </a>
@@ -292,7 +325,7 @@
        data-toppick="0" data-search="democratic sen. elizabeth warren proposes taxing large ai data centers’ electricity use to invest in american families: tax could raise $441 billion over 10 years, analysis finds aol.com senator elizabeth warren proposed taxing large ai data centers&#x27; electricity use to raise $441 billion over ten years for american families. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Democratic Sen. Elizabeth Warren proposes taxing large AI data centers’ electricity use to invest in American families: Tax could raise $441 billion over 10 years, analysis finds</span>
-        <span class="article-row-meta">AOL.com &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">AOL.com &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Senator Elizabeth Warren proposed taxing large AI data centers&#x27; electricity use to raise $441 billion over ten years for American families.</span>
       </span>
     </a>
@@ -303,7 +336,7 @@
        data-toppick="0" data-search="elizabeth warren proposes ai data center tax wonderwall senator elizabeth warren proposed a new tax on ai data centers to address their massive energy consumption and environmental impact. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Elizabeth Warren proposes AI data center tax</span>
-        <span class="article-row-meta">Wonderwall &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">Wonderwall &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Senator Elizabeth Warren proposed a new tax on AI data centers to address their massive energy consumption and environmental impact.</span>
       </span>
     </a>
@@ -314,7 +347,7 @@
        data-toppick="0" data-search="how much electricity does using chatgpt every day actually cost? consumeraffairs the article examines the daily electricity consumption and associated energy costs of using chatgpt. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> How much electricity does using ChatGPT every day actually cost?</span>
-        <span class="article-row-meta">ConsumerAffairs &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">ConsumerAffairs &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">The article examines the daily electricity consumption and associated energy costs of using ChatGPT.</span>
       </span>
     </a>
@@ -325,7 +358,7 @@
        data-toppick="0" data-search="democrats want to tax ai data centers&#x27; power use as household utility bills rise cbs news democrats are proposing taxes on ai data centers&#x27; power consumption to address rising household utility bills. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Democrats want to tax AI data centers&#x27; power use as household utility bills rise</span>
-        <span class="article-row-meta">CBS News &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">CBS News &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Democrats are proposing taxes on AI data centers&#x27; power consumption to address rising household utility bills.</span>
       </span>
     </a>
@@ -336,8 +369,19 @@
        data-toppick="0" data-search="anthropic signs 15-year lease for macaquire data center in sydney, australia data center dynamics anthropic signed a 15-year lease for a 55mw data center in sydney, australia, with macquarie technology group. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Anthropic signs 15-year lease for Macaquire data center in Sydney, Australia</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
         <span class="row-summary">Anthropic signed a 15-year lease for a 55MW data center in Sydney, Australia, with Macquarie Technology Group.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1qSV93VjNROXQxRFgxYXFaYWkwN205NVY3c3NWZ1Q5WWxnTkZMQUZBNzhTVWgwWGlOUTZEc3JrM3M2cE5Cd0tIUWkyWWtGNW1GR3AxNzQwc2pUZWk4eE1SeGgtT2pOY0piVXZOWnhkX05RQ1RmSDZ1cnVfcW8zdw?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="grid_energy" data-date="2026-12-16"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="a typical ai query uses about 0.3 watt-hours, but data center growth strains power and water the cool down a typical ai query consumes about 0.3 watt-hours, while rapid data center growth places significant strain on power and water resources. grid &amp; energy demand">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> A typical AI query uses about 0.3 watt-hours, but data center growth strains power and water</span>
+        <span class="article-row-meta">The Cool Down &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="row-summary">A typical AI query consumes about 0.3 watt-hours, while rapid data center growth places significant strain on power and water resources.</span>
       </span>
     </a>
     
@@ -347,7 +391,7 @@
        data-toppick="0" data-search="florida company launches ai cloud designed to use less electricity wftv a florida company has launched a new artificial intelligence cloud designed to consume less electricity. hardware &amp; efficiency">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Florida company launches AI cloud designed to use less electricity</span>
-        <span class="article-row-meta">WFTV &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="article-row-meta">WFTV &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">A Florida company has launched a new artificial intelligence cloud designed to consume less electricity.</span>
       </span>
     </a>
@@ -358,7 +402,7 @@
        data-toppick="0" data-search="democrats want ai datacenters to pay for their power habit the register democratic lawmakers are pushing for ai datacenters to bear the financial costs of their high energy consumption and grid strain. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Democrats want AI datacenters to pay for their power habit</span>
-        <span class="article-row-meta">The Register &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">The Register &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Democratic lawmakers are pushing for AI datacenters to bear the financial costs of their high energy consumption and grid strain.</span>
       </span>
     </a>
@@ -369,7 +413,7 @@
        data-toppick="1" data-search="karman industries raises $320 million for water-free ai cooling esg news karman industries raised $320 million to fund the development and deployment of water-free cooling technology for artificial intelligence infrastructure. water &amp; cooling">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-toppick">Top pick</span><span class="tag tag-new">New</span> Karman Industries Raises $320 Million for Water-Free AI Cooling</span>
-        <span class="article-row-meta">ESG News &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Water &amp; Cooling</span></span>
+        <span class="article-row-meta">ESG News &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Water &amp; Cooling</span></span>
         <span class="row-summary">Karman Industries raised $320 million to fund the development and deployment of water-free cooling technology for artificial intelligence infrastructure.</span>
       </span>
     </a>
@@ -380,7 +424,7 @@
        data-toppick="0" data-search="uk&#x27;s norfolk and norwich nhs trust requests to keep data center on-site data center dynamics the norfolk and norwich university hospital nhs foundation trust has applied for permanent planning permission to retain its on-site modular data center. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> UK&#x27;s Norfolk and Norwich NHS Trust requests to keep data center on-site</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
         <span class="row-summary">The Norfolk and Norwich University Hospital NHS Foundation Trust has applied for permanent planning permission to retain its on-site modular data center.</span>
       </span>
     </a>
@@ -391,7 +435,7 @@
        data-toppick="0" data-search="sustainable procurement for resilient, low-carbon data centers data center dynamics avar published a whitepaper explaining how lifecycle purchasing and iso standards improve data center resilience and lower emissions. corporate strategy &amp; reporting">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Sustainable procurement for resilient, low-carbon data centers</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; Scope 3 Cloud Emissions<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; Scope 3 Cloud Emissions<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">AVAR published a whitepaper explaining how lifecycle purchasing and ISO standards improve data center resilience and lower emissions.</span>
       </span>
     </a>
@@ -402,7 +446,7 @@
        data-toppick="0" data-search="us doe awards $19.1m in funding to advance ai-powered grid interconnection technologies data center dynamics the us department of energy awarded $19.1 million to four entities using ai to accelerate grid interconnections and reduce data center power delays. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> US DOE awards $19.1m in funding to advance AI-powered grid interconnection technologies</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">The US Department of Energy awarded $19.1 million to four entities using AI to accelerate grid interconnections and reduce data center power delays.</span>
       </span>
     </a>
@@ -413,7 +457,7 @@
        data-toppick="0" data-search="​the environmental impact of the proposed datacentre boom is fuelling a fierce backlash inkl the proposed boom in datacentres is facing a fierce backlash regarding its environmental impact. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> ​The environmental impact of the proposed datacentre boom is fuelling a fierce backlash</span>
-        <span class="article-row-meta">inkl &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">inkl &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">The proposed boom in datacentres is facing a fierce backlash regarding its environmental impact.</span>
       </span>
     </a>
@@ -424,7 +468,7 @@
        data-toppick="0" data-search="artificial intelligence drives divergent emission futures nature artificial intelligence could either exacerbate climate change through massive energy demand or accelerate clean energy solutions depending on future deployment. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Artificial intelligence drives divergent emission futures</span>
-        <span class="article-row-meta">Nature &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">Nature &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Artificial intelligence could either exacerbate climate change through massive energy demand or accelerate clean energy solutions depending on future deployment.</span>
       </span>
     </a>
@@ -435,7 +479,7 @@
        data-toppick="0" data-search="woodchuck introduces chucktrace™, an ai platform for construction material recovery and sustainability intelligence yahoo finance woodchuck launched chucktrace, an ai platform designed for construction material recovery and sustainability intelligence. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Woodchuck Introduces ChuckTrace™, an AI Platform for Construction Material Recovery and Sustainability Intelligence</span>
-        <span class="article-row-meta">Yahoo Finance &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">Yahoo Finance &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
         <span class="row-summary">Woodchuck launched ChuckTrace, an AI platform designed for construction material recovery and sustainability intelligence.</span>
       </span>
     </a>
@@ -446,7 +490,7 @@
        data-toppick="0" data-search="ai, sustainability and christmas markets plastics news this article discusses ai, sustainability, and christmas markets. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> AI, sustainability and Christmas markets</span>
-        <span class="article-row-meta">Plastics News &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">Plastics News &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
         <span class="row-summary">This article discusses AI, sustainability, and Christmas markets.</span>
       </span>
     </a>
@@ -457,7 +501,7 @@
        data-toppick="0" data-search="from pi to connect and industrial ai: e-matica on scaling data foundations, sustainability impact, and global delivery - partnertalk aveva e-matica discusses scaling data foundations, industrial ai, and sustainability impact in a partnership interview with aveva. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> From PI to CONNECT and Industrial AI: E-Matica on Scaling Data Foundations, Sustainability Impact, and Global Delivery - PartnerTalk</span>
-        <span class="article-row-meta">AVEVA &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">AVEVA &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
         <span class="row-summary">E-Matica discusses scaling data foundations, industrial AI, and sustainability impact in a partnership interview with AVEVA.</span>
       </span>
     </a>
@@ -468,7 +512,7 @@
        data-toppick="0" data-search="is a sustainable, green ai data centre possible? sweden has the answer. the economic times sweden offers a potential model for developing sustainable, green ai data centers powered by renewable energy. renewable sourcing &amp; policy">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Is a sustainable, green AI data centre possible? Sweden has the answer.</span>
-        <span class="article-row-meta">The Economic Times &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
+        <span class="article-row-meta">The Economic Times &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
         <span class="row-summary">Sweden offers a potential model for developing sustainable, green AI data centers powered by renewable energy.</span>
       </span>
     </a>
@@ -479,7 +523,7 @@
        data-toppick="0" data-search="aditi balbir, co-founder of of ecoratings on scaling climate tech &amp; ai solutions sugermint aditi balbir discusses scaling climate technology and ai solutions through ecoratings. corporate strategy &amp; reporting">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Aditi Balbir, Co-founder of of EcoRatings on Scaling Climate Tech &amp; AI Solutions</span>
-        <span class="article-row-meta">SugerMint &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-meta">SugerMint &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">Aditi Balbir discusses scaling climate technology and AI solutions through EcoRatings.</span>
       </span>
     </a>
@@ -490,8 +534,19 @@
        data-toppick="0" data-search="us democrats propose 10- to 20-cent power tax on ai data centers bloomingbit us democrats have proposed a 10- to 20-cent power tax targeting ai data centers to address energy demands. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> US Democrats Propose 10- to 20-Cent Power Tax on AI Data Centers</span>
-        <span class="article-row-meta">bloomingbit &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">bloomingbit &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">US Democrats have proposed a 10- to 20-cent power tax targeting AI data centers to address energy demands.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNU0RUWVJRVkcwTTMyREQzT2MzYlRUeWJJNUFmbDNVQU5jY1hFVnR6TEFKVEliQ2RGLVZDY0h0RGlvRDFXNWFab0RGN295aDdCWkZxWlM4T0dsMjBpSFRiRUxqUm1ITW14QzRBUGp2eGpXbE1FaDM2c0d1TmpSMVZfZ1NfT01aaDNkU0YxSTZVaDZvWmFjbEE?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="grid_energy" data-date="2026-12-16"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="new gas-powered us datacenters could add equivalent emissions to germany’s annual amount, study finds the guardian a new study finds that planned gas-powered us datacenters could generate annual emissions equivalent to germany&#x27;s total output. grid &amp; energy demand">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds</span>
+        <span class="article-row-meta">The Guardian &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="row-summary">A new study finds that planned gas-powered US datacenters could generate annual emissions equivalent to Germany&#x27;s total output.</span>
       </span>
     </a>
     
@@ -501,7 +556,7 @@
        data-toppick="0" data-search="aws signs agreement to establish 100mw of data center capacity in singapore data center dynamics aws and the singapore economic development board signed an mou to establish 100mw of data center capacity to expand cloud and ai operations. renewable sourcing &amp; policy">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> AWS signs agreement to establish 100MW of data center capacity in Singapore</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
         <span class="row-summary">AWS and the Singapore Economic Development Board signed an MoU to establish 100MW of data center capacity to expand cloud and AI operations.</span>
       </span>
     </a>
@@ -512,7 +567,7 @@
        data-toppick="0" data-search="google’s call for flexible eu data centre standards sustainability magazine google calls for flexible eu data center standards to support sustainability and energy efficiency goals. renewable sourcing &amp; policy">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Google’s Call For Flexible EU Data Centre Standards</span>
-        <span class="article-row-meta">Sustainability Magazine &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
+        <span class="article-row-meta">Sustainability Magazine &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
         <span class="row-summary">Google calls for flexible EU data center standards to support sustainability and energy efficiency goals.</span>
       </span>
     </a>
@@ -523,7 +578,7 @@
        data-toppick="0" data-search="singapore’s data centre expansion: balancing ai growth, energy efficiency and digital infrastructure business news this week singapore balances rapid ai and data centre expansion with strict energy efficiency and sustainability standards to manage resource demands. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Singapore’s Data Centre Expansion: Balancing AI Growth, Energy Efficiency and Digital Infrastructure</span>
-        <span class="article-row-meta">Business News This Week &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">Business News This Week &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Singapore balances rapid AI and data centre expansion with strict energy efficiency and sustainability standards to manage resource demands.</span>
       </span>
     </a>
@@ -534,7 +589,7 @@
        data-toppick="0" data-search="from earth to orbit: igf 2026 examines ai’s environmental costs digital watch observatory the internet governance forum 2026 examines the environmental costs associated with artificial intelligence from earth to orbit. corporate strategy &amp; reporting">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> From Earth to orbit: IGF 2026 examines AI’s environmental costs</span>
-        <span class="article-row-meta">Digital Watch Observatory &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-meta">Digital Watch Observatory &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">The Internet Governance Forum 2026 examines the environmental costs associated with artificial intelligence from Earth to orbit.</span>
       </span>
     </a>
@@ -545,7 +600,7 @@
        data-toppick="0" data-search="elizabeth warren targets ai data centers with new electricity tax, says bill could raise $440 billion: ‘w benzinga senator elizabeth warren proposed a new electricity tax targeting ai data centers, which could potentially raise $440 billion. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Elizabeth Warren Targets AI Data Centers With New Electricity Tax, Says Bill Could Raise $440 Billion: ‘W</span>
-        <span class="article-row-meta">Benzinga &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">Benzinga &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Senator Elizabeth Warren proposed a new electricity tax targeting AI data centers, which could potentially raise $440 billion.</span>
       </span>
     </a>
@@ -556,7 +611,7 @@
        data-toppick="0" data-search="stmicroelectronics further expands strategic engagement with amazon web services to supply lasers at scale for cloud optical interconnect deployment in ai data centers the manila times stmicroelectronics is expanding its engagement with amazon web services to supply lasers for optical interconnects in ai data centers. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> STMicroelectronics further expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment in AI data centers</span>
-        <span class="article-row-meta">The Manila Times &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">The Manila Times &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation</span>
         <span class="row-summary">STMicroelectronics is expanding its engagement with Amazon Web Services to supply lasers for optical interconnects in AI data centers.</span>
       </span>
     </a>
@@ -567,7 +622,7 @@
        data-toppick="0" data-search="ai and climate change: opportunities and challenges cepr the article examines both the opportunities and the challenges regarding the intersection of artificial intelligence and climate change. corporate strategy &amp; reporting">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> AI and climate change: Opportunities and challenges</span>
-        <span class="article-row-meta">CEPR &middot; <time datetime="2026-12-16">Today<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-meta">CEPR &middot; <time datetime="2026-12-16">Yesterday<span class="visually-hidden">, December 16, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">The article examines both the opportunities and the challenges regarding the intersection of artificial intelligence and climate change.</span>
       </span>
     </a>
@@ -578,7 +633,7 @@
        data-toppick="0" data-search="mirziyoyev outlines energy, critical minerals and ai initiatives at g20 summit daryo uzbek president mirziyoyev proposed international initiatives on energy security, critical minerals, and artificial intelligence at the g20 summit. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Mirziyoyev outlines energy, critical minerals and AI initiatives at G20 summit</span>
-        <span class="article-row-meta">Daryo &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">Daryo &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Uzbek President Mirziyoyev proposed international initiatives on energy security, critical minerals, and artificial intelligence at the G20 summit.</span>
       </span>
     </a>
@@ -589,18 +644,18 @@
        data-toppick="0" data-search="what are ai, robotics, and home batteries that are reshaping the energy landscape? vietnam.vn the article examines how artificial intelligence, robotics, and home batteries are collectively transforming the modern energy landscape. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> What are AI, robotics, and home batteries that are reshaping the energy landscape?</span>
-        <span class="article-row-meta">Vietnam.vn &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">Vietnam.vn &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">The article examines how artificial intelligence, robotics, and home batteries are collectively transforming the modern energy landscape.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQ2UwcmpzZzlNdHlqQjZaWk5zUmNOU2N0LXZTNkdNZWRoS0Iyb3MzSkpvYjZLdE10LV9QdndYeDNqczN5VE1Gb1ZjclY5OHcxRFRFX2ZXdzRndFY4Wm9QMnN5NnhWNXN4enJmVmd6Q20xWXdraUhhZ1ZiUDFycndYMk41ay05X0gwMlJrdG44Um9EYXY3NWdKTDFwb25xRERibk5QcWFmZnhUTVZTTWY3RGRsVjU0N0tMUUVCUmFvd015VXlCdzNrM0VYY0hVVlhLb2JINVdUWUxKVUFvOVFNdTl1TWxwQdIBtgFBVV95cUxNZ2tKQVE5OFcxaW9ERkFfNmhiTnpUSF90MGd2VkMxenUxSFRYQ3hrcDUxQXlwWm45VDQzLUR3NzhXVlJoNDJwUmNXZi1IWTFyd016RFlrNzNuOHVKdEdkNC1FNFFJWktoWXg5SmdKem9BZ09weFg0bWxzNHBwQ1FMblFqeGJnR3hkTkJNSXpGZ3BtWTcxOGgyR216ZHVQNml2SlBpdzdfOHVwZHBGdnFHek9UWHB5QQ?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="github copilot fusion cuts energy use by 41 per cent on coding benchmarks techgig github copilot fusion reduces coding benchmark energy consumption by 41 percent. hardware &amp; efficiency">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> GitHub Copilot Fusion cuts energy use by 41 per cent on coding benchmarks</span>
-        <span class="article-row-meta">TechGig &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="article-row-title"> GitHub Copilot Fusion cuts energy use by 41 per cent on coding benchmarks</span>
+        <span class="article-row-meta">TechGig &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">GitHub Copilot Fusion reduces coding benchmark energy consumption by 41 percent.</span>
       </span>
     </a>
@@ -611,51 +666,51 @@
        data-toppick="0" data-search="github says copilot fusion cuts coding-agent costs 58%, energy 41% vs. claude code biggo finance github claims copilot fusion reduces coding-agent operational costs by 58% and energy consumption by 41% compared to claude code. hardware &amp; efficiency">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> GitHub Says Copilot Fusion Cuts Coding-Agent Costs 58%, Energy 41% vs. Claude Code</span>
-        <span class="article-row-meta">BigGo Finance &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="article-row-meta">BigGo Finance &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">GitHub claims Copilot Fusion reduces coding-agent operational costs by 58% and energy consumption by 41% compared to Claude Code.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxPVzNWeFU0SGo3eWQ3dEJUNHVLR05ObC1rLV8zak5scEFQbXkzNUh1ekVCTVhBZzc5TzhiVC1iLVVHc2kybUlkSWdCdnV2SG9MNGNMLU1XNWtCMTVCLXJyR0R0WmUwXzhDRUJ4VWxsLWdHVUNLRVBVTnNoOXd5TC14V3JCT0VoVHpQVFZaOWtmVGRCc20tRFNCSzdiMHIzYldIRjZnbGdxanB6ZnFzT2FSSjQ2Zm1TbVFmR2p5bzdLZHoxS0czaDB0bGU5bmtFZnNJRS1pRkwyTVg4SC11QkIzUA?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="government plans ai data center in himalayas amid environmental concerns ratopati the nepalese government plans to build an ai data center in the himalayas, raising concerns among environmentalists regarding ecological impacts. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Government Plans AI Data Center in Himalayas Amid Environmental Concerns</span>
-        <span class="article-row-meta">Ratopati &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> Government Plans AI Data Center in Himalayas Amid Environmental Concerns</span>
+        <span class="article-row-meta">Ratopati &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">The Nepalese government plans to build an AI data center in the Himalayas, raising concerns among environmentalists regarding ecological impacts.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBKVFZUOEQ5RV9Gc3JiUTRyQWh1Vl90c0xPVmJvRkhiZkVqb1RpWGdleGw3b0trZ042UWFUNUhJU2F0cW0xejZUeGxYVm9CbDQ1QzVIMEFzR2pZMzR6dllEZmVQOHdKRktsWERLVXhnM29PNlR3S3IyTGVySW8?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="can ai growth and environmental sustainability go hand in hand? intelligent living this article explores whether rapid advancements in artificial intelligence can be harmonized with environmental sustainability goals. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Can AI Growth and Environmental Sustainability Go Hand in Hand?</span>
-        <span class="article-row-meta">Intelligent Living &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> Can AI Growth and Environmental Sustainability Go Hand in Hand?</span>
+        <span class="article-row-meta">Intelligent Living &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">This article explores whether rapid advancements in artificial intelligence can be harmonized with environmental sustainability goals.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQZ1pWNi00LXU2S0hkVjlCVTQtelB3T3otOVM5bnB2ZFN6ajhLenFxVGFJM1hqTUU0YXJYalhHU1hiT055OEpYT045Ny1Zc2pIV2NBZGxOaFpkRVY0aFFUMkZaSDVWLXQwT2kySTVpeVM1QTh5ZTM5Z2RoVkZFQ3Njc2wzTUc4WHQybzlsN0tIWTg1RW1OZlh3VVM0cGc3eUhkZ3JKeXFUWW9VVzgtUWlVR3RicWNNemZzeVVJcklvUQ?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="study: only eight per cent of organisations routinely consider ai&#x27;s environmental impact before deployment businessgreen only eight percent of organizations routinely consider the environmental impact of artificial intelligence before deploying it. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Study: Only eight per cent of organisations routinely consider AI&#x27;s environmental impact before deployment</span>
-        <span class="article-row-meta">BusinessGreen &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> Study: Only eight per cent of organisations routinely consider AI&#x27;s environmental impact before deployment</span>
+        <span class="article-row-meta">BusinessGreen &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">Only eight percent of organizations routinely consider the environmental impact of artificial intelligence before deploying it.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE14QXFSaE1McDNlZHlDSlg5ZXdnUVdIM2JjanNlcWZBNVcwbmF1MnZqb29uejBZcHdZTkYtS2hRenRVSmExS09BUVRXMjdBRDZnOXFJTFFBckJaWkV5U0Y2Z0ZYZ0YtT1EtaVdYQ3BtNGE3UHJnbVE?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="democrats propose power tax on ai data centers, aiming for over ¥71 trillion in revenue over 10 years biggo finance democrats proposed a power tax on ai data centers aimed at generating over ¥71 trillion in revenue over ten years. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Democrats Propose Power Tax on AI Data Centers, Aiming for Over ¥71 Trillion in Revenue Over 10 Years</span>
-        <span class="article-row-meta">BigGo Finance &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> Democrats Propose Power Tax on AI Data Centers, Aiming for Over ¥71 Trillion in Revenue Over 10 Years</span>
+        <span class="article-row-meta">BigGo Finance &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Democrats proposed a power tax on AI data centers aimed at generating over ¥71 trillion in revenue over ten years.</span>
       </span>
     </a>
@@ -666,18 +721,18 @@
        data-toppick="0" data-search="is the tide turning for ai next year? democrats push for an energy tax on data centers, potentially raising over $440 billion in a decade! moomoo democrats propose an energy tax on data centers that could potentially raise over $440 billion over the next decade. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Is the tide turning for AI next year? Democrats push for an energy tax on data centers, potentially raising over $440 billion in a decade!</span>
-        <span class="article-row-meta">Moomoo &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">Moomoo &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Democrats propose an energy tax on data centers that could potentially raise over $440 billion over the next decade.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPdjNwLW1sYzdPUWRNZlVNck5OU2JpUU5PLWdnbEJXTTdvTjF2U2ZOY0pldUVJV2JDZ3gyR0hzSVpkYXc4ZHNxeTBLN2ktajhMMFhsS3pfZm1hV3dmclNQMXFTTERpQjVGbGhZTW93NktZakhsX2dHbm5IaDRnbXBaOXV4ZzdHdlUxMmhIa0RJSi1tR3BLeXRORmZIR05GNkxS?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="renewable_policy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="ai, energy and emerging tech state policy playbook americans for prosperity americans for prosperity published a state policy playbook addressing the intersection of artificial intelligence, emerging technology, and energy demands. renewable sourcing &amp; policy">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> AI, Energy and Emerging Tech State Policy Playbook</span>
-        <span class="article-row-meta">Americans for Prosperity &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
+        <span class="article-row-title"> AI, Energy and Emerging Tech State Policy Playbook</span>
+        <span class="article-row-meta">Americans for Prosperity &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
         <span class="row-summary">Americans for Prosperity published a state policy playbook addressing the intersection of artificial intelligence, emerging technology, and energy demands.</span>
       </span>
     </a>
@@ -688,73 +743,73 @@
        data-toppick="0" data-search="warren’s ai data center tax bill goes straight for the electricity meter digg senator warren&#x27;s proposed tax bill targets the high electricity consumption of ai data centers. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Warren’s AI data center tax bill goes straight for the electricity meter</span>
-        <span class="article-row-meta">Digg &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">Digg &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Senator Warren&#x27;s proposed tax bill targets the high electricity consumption of AI data centers.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOTV93OEZ6c2V4VW5xWjZMWU5NZG56bm85ZkNTUVcxdTJTU0FMVEFtb2daTGZ1cEliSGZXOXVfdkVjbHRaWFBBOUJybDhwQnpUOVZwa1ZUMFVNMEx1MjJRV3Y1Nlh0MTdiX0JNM3Y2bHVma2dpX3NoWkQ4OUptOTNuMmZQTFltRGd2eUJLM2UzZk9pMlFnVTlpc1pFRGxWXzV6QVROWm1xTHlMRTRPY01FQmY3STMxODdLWldjNA?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="msu rethinks sustainable packaging through ai modeling, research the state news michigan state university researchers are using ai modeling to rethink and improve sustainable packaging methods. hardware &amp; efficiency">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> MSU rethinks sustainable packaging through AI modeling, research</span>
-        <span class="article-row-meta">The State News &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="article-row-title"> MSU rethinks sustainable packaging through AI modeling, research</span>
+        <span class="article-row-meta">The State News &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">Michigan State University researchers are using AI modeling to rethink and improve sustainable packaging methods.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSUw1RkVGejVLalQ2WXVSWV9wNWFzRWJ2Y0cxUUowQ3BwdWxVcTJLZEwta3NDdHotNG0zdHZHYUE4SmxsblY3WWRIdDZGVU5URldQOHR5SUVtclp2UkJ2bzV0WFFzRHk5NTNldTM5WndYVk5FUVRQQ2pVZW96TDRFRE5IUlJhYkl3ZVp0bXdCYWdHdEtFU0JPNnFleFo5eW9WdXhQRUhYVERCaXZvTGNCQVF0UjlHZnU4VmpFSzBWYl9mYzE0ODNOa3dlX3FOYzZZbWc?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="democratic senators introduce bill to tax ai data centers on power usage stocktwits democratic senators introduced a bill proposing a tax on artificial intelligence data centers based on their power usage. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Democratic Senators Introduce Bill To Tax AI Data Centers On Power Usage</span>
-        <span class="article-row-meta">Stocktwits &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> Democratic Senators Introduce Bill To Tax AI Data Centers On Power Usage</span>
+        <span class="article-row-meta">Stocktwits &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Democratic senators introduced a bill proposing a tax on artificial intelligence data centers based on their power usage.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.latitudemedia.com/news/open-circuit-the-ai-power-outlook-for-2027-can-clean-energy-keep-up/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="the ai power outlook for 2027: can clean energy keep up? latitude media utilities have signed contracts for 130 gigawatts of new data center load, creating grid strain and widespread community and political opposition. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> The AI power outlook for 2027: Can clean energy keep up?</span>
-        <span class="article-row-meta">Latitude Media &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> The AI power outlook for 2027: Can clean energy keep up?</span>
+        <span class="article-row-meta">Latitude Media &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Utilities have signed contracts for 130 gigawatts of new data center load, creating grid strain and widespread community and political opposition.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQcEdfanVGUWdFb3FXMkt4UDZFeUpUUDByQlRfVjQ0Zm9XQ19KR1NPLWd3UEloSmluMzlPU21NdmR5R3hzbHhWVGhfLVJpQWRnbVFiSjE5a25PN3FORmdObFpkTVFpWDhJNkttV0NzRDFLYkpycVJLbXNXRG0weGptQ2xHTnJlUjFheldPMHNPT2NybDNKQ0g3Ny0tdGZ0bE4zN2dvZGdNRy1tdXJqc2dxeHZINi1xQWg5RWlKQzF3?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="ai, digital twins to reshape building energy management in 2027 energytech artificial intelligence and digital twins are projected to significantly transform building energy management practices by the year 2027. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> AI, Digital Twins to Reshape Building Energy Management in 2027</span>
-        <span class="article-row-meta">EnergyTech &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> AI, Digital Twins to Reshape Building Energy Management in 2027</span>
+        <span class="article-row-meta">EnergyTech &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Artificial intelligence and digital twins are projected to significantly transform building energy management practices by the year 2027.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNd2tUaG9rWFFkMzJGVXk0UmdiRFUydXNWTnJwcmg1WFhuVldoRlJGV1ZKRWxjd2hiMHBzUHA4a2pHWllHc01BNFQ4SkFoaHJId05jNXNoUkx0N0Y3bVpFYWVlM18wNkZZNXNGZ0N0dEVCcjRwX2xIcnM0TVdid2dORFdtb2cwal9SY25rN2gxU3lTUmI1QXhZV2FpZTlWWkdlTGxj?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="warren introduces bill to tax large ai data centers’ electricity use superpower daily senator warren introduced a legislative bill proposing a tax on the electricity use of large artificial intelligence data centers. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Warren introduces bill to tax large AI data centers’ electricity use</span>
-        <span class="article-row-meta">Superpower Daily &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> Warren introduces bill to tax large AI data centers’ electricity use</span>
+        <span class="article-row-meta">Superpower Daily &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Senator Warren introduced a legislative bill proposing a tax on the electricity use of large artificial intelligence data centers.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRlAtV2l5WTBsRHZlU0RKb3VIbDZFM3BXekRTQ1hZYnZfcTlpR25qQXlKSzhtV1BEc09iZ2RBYVFIVXlqSHctLTRzMnhhS1N3dGN3Y3VjNmZkZ3hEaDBPYmdkSDVYa0lpbG84TWNyMFZsSWc5YXczYmFZQ3FiTGVweTNXWnN3N3N1N2RKYmcycVg0anlfaGpmZWMxUTJsX1dlMkR1UGxxV2lNTW8?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="finnish president calls for global cooperation on ai, energy challenges anadolu ajansı the finnish president urged global cooperation to address ai advancements and energy challenges. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Finnish president calls for global cooperation on AI, energy challenges</span>
-        <span class="article-row-meta">Anadolu Ajansı &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> Finnish president calls for global cooperation on AI, energy challenges</span>
+        <span class="article-row-meta">Anadolu Ajansı &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">The Finnish president urged global cooperation to address AI advancements and energy challenges.</span>
       </span>
     </a>
@@ -765,73 +820,73 @@
        data-toppick="0" data-search="taxing energy use by data centers: sen. warren introduces federal bill while new itep report explains what states can do institute on taxation and economic policy senator elizabeth warren introduced a federal bill to tax data center energy use, while a new itep report outlines state-level policy options. community &amp; political response">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> Taxing Energy Use by Data Centers: Sen. Warren Introduces Federal Bill While New ITEP Report Explains What States Can Do</span>
-        <span class="article-row-meta">Institute on Taxation and Economic Policy &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-meta">Institute on Taxation and Economic Policy &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Senator Elizabeth Warren introduced a federal bill to tax data center energy use, while a new ITEP report outlines state-level policy options.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPUm14MmdWc1ZidU4yNGw1bGZJZWxub09lbGh5TFQ3OVYwYV80V1djcjktbEp6enFnQkY0ZFNHcTdxQks3azdPX3gwVERGeFRkU1NsSldKQ1lsUVFVQm1pS1FfN01ZQXhGS0ZjNWpJMjBMMVJtM2Q2NWtHTTN6QnV4MnlOMEtsdGwxZlgxc0hBVXZuc1NTaGU4X3JGdjZsVS1Xb0dsQnpzdlNDNW40ZzhaQ3NfSlJKa0NvUThOeUp30gHOAUFVX3lxTE1TRGQ4enFmbU1CSWdnelZvMVJfZ2U5Y1IyYllfQjZLN3piT19UdXRhZVJzamtHQ3F0ZHVCYXVnZU1aRW5xMHVSeXJVajZZanktSmllVGF2bklPYkJuZ3pzb2t1ZzNyTlBsbm9UVmVHcHBNdVJDcHg2UE5ZMXJ3Q2t0T2UzX1hKaVNRUkZ1Q2lrWkliWjVZWUdCU2JiaDZBMWMzT19ieXFWRzBiNmJYXzB3Y213TElET1BuX3UyNTZvaDNqRUNSa0RYX2ZxZkRB?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="eu must boost energy production and efficiency to meet ai-driven electricity demand, costa tells g20 us muslims antónio costa told the g20 that the eu must increase energy production and efficiency to meet surging electricity demand from artificial intelligence. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> EU Must Boost Energy Production and Efficiency to Meet AI-Driven Electricity Demand, Costa Tells G20</span>
-        <span class="article-row-meta">US Muslims &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> EU Must Boost Energy Production and Efficiency to Meet AI-Driven Electricity Demand, Costa Tells G20</span>
+        <span class="article-row-meta">US Muslims &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">António Costa told the G20 that the EU must increase energy production and efficiency to meet surging electricity demand from artificial intelligence.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ0luZ2hUMlg1NmhvbFpsd2hFcUExMFdPWEpsbGpncWxlMWMwaGszdG9wWmVlX3FDMEZ5ekREakFGQ0NKX2ZLRTFvWGVVLVF4aEdEdVNhM2JBek5ySWVlc3FjXzZ2WXNENS1iZl9PYy01UlVZXy04ZldjcmdIZ0JLM1ZQbUktalZnem5raDFwakRhUWV5eTVjOVRKVGE3ejg?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-15"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="grids brace for ai attacks politico energy grids are preparing to defend against potential artificial intelligence-driven attacks. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Grids brace for AI attacks</span>
-        <span class="article-row-meta">Politico &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Grids brace for AI attacks</span>
+        <span class="article-row-meta">Politico &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Energy grids are preparing to defend against potential artificial intelligence-driven attacks.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5lNGxpRmcxVWtEX1JpaXlNS05ES1V0N294Q2dqYVZkR1V6ODFlUE1fX3VIemNwOE9ZN1d6bWVTQVdnam5BNDQwclZpdUNrVkJ2SlYyN0NTRzJ3bkE?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="no pause on data centres in wales, says minister adam price bbc welsh minister adam price stated there will be no pause on data centre developments in wales. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> No pause on data centres in Wales, says minister Adam Price</span>
-        <span class="article-row-meta">BBC &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> No pause on data centres in Wales, says minister Adam Price</span>
+        <span class="article-row-meta">BBC &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Welsh minister Adam Price stated there will be no pause on data centre developments in Wales.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQbkYxQjF4M0xpYjY4UEFYYTRIOU9fV3RWQmpjcjY5UW1qc2xUZlpxbmNBeWhMaS1sdWs4aVpuazkzcUxzNHcxbkg3QzFhbFVjdTJRSTZVbGRxNkFpcll0RGY0YVh0a3NXdFZPWkVCSjRXLVFNblZQenI2bDhUc0piRXZwOTRhUXVxWTBWdHVyUmRmYk9xQ2w1TTRHSjhEbG5ndi1z?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="exclusive: warren to file bill to tax data centers for energy use time magazine senator elizabeth warren is introducing a bill to tax data centers for their energy use. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Exclusive: Warren to File Bill to Tax Data Centers For Energy Use</span>
-        <span class="article-row-meta">Time Magazine &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> Exclusive: Warren to File Bill to Tax Data Centers For Energy Use</span>
+        <span class="article-row-meta">Time Magazine &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Senator Elizabeth Warren is introducing a bill to tax data centers for their energy use.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNWmxybWp4dm1yeXBsdFBWUDR4c2RuczBZUGFXMHlUd05pMHpJQjh6MTNZUTJhWWIwN1I2amZHY0Z2OHdLSDNyVW1IaFZ4VmxUY1N4VnRnN2lGOHZMdDhsWVVIZlpaMjVPLU9sWjlac1FKWFVxWnh3aHV6MWhHWTdnNjlWSE83NE0tam9rVWFTSENJbWxZZ1E?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="emissions_disclosure" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="data center secrecy: 6 of 400+ agree to disclose shattered.io out of over 400 data centers, only six agreed to disclose their operational data and secrecy metrics. emissions disclosure &amp; audit">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Data Center Secrecy: 6 of 400+ Agree to Disclose</span>
-        <span class="article-row-meta">shattered.io &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Emissions Disclosure &amp; Audit</span></span>
+        <span class="article-row-title"> Data Center Secrecy: 6 of 400+ Agree to Disclose</span>
+        <span class="article-row-meta">shattered.io &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Emissions Disclosure &amp; Audit</span></span>
         <span class="row-summary">Out of over 400 data centers, only six agreed to disclose their operational data and secrecy metrics.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/news/visa-to-establish-data-center-in-france/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-15"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="visa to establish data center in france data center dynamics visa has selected the greater paris region in france as the location for its upcoming european data center, slated to open in 2028. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Visa to establish data center in France</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Visa to establish data center in France</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Visa has selected the Greater Paris region in France as the location for its upcoming European data center, slated to open in 2028.</span>
       </span>
     </a>
@@ -842,62 +897,62 @@
        data-toppick="0" data-search="the carbon scaling equation: does panel-level packaging really cut ai emissions? techinsights the article examines whether panel-level packaging technology effectively reduces carbon emissions associated with artificial intelligence hardware. hardware &amp; efficiency">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> The Carbon Scaling Equation: Does Panel-Level Packaging Really Cut AI Emissions?</span>
-        <span class="article-row-meta">TechInsights &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="article-row-meta">TechInsights &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">The article examines whether panel-level packaging technology effectively reduces carbon emissions associated with artificial intelligence hardware.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/opinions/grid-or-on-site-the-ai-infrastructure-decision/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="sponsored: grid or on-site? the ai infrastructure decision data center dynamics due to multi-year grid interconnection delays, ai data center operators are increasingly turning to on-site power generation to meet surging demand. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Sponsored: Grid or on-site? The AI infrastructure decision</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> Sponsored: Grid or on-site? The AI infrastructure decision</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Due to multi-year grid interconnection delays, AI data center operators are increasingly turning to on-site power generation to meet surging demand.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPamcxX3Fhd2s0NlpEcl8tYk9nV09Xd2VzU2ZPdExYRGpEYzhESmVJajFGOXdlYk1iQ3cyWW1RYkRLMWNqbHM0TVF1Nk1FSXhGbW1YZE9xSTZMTHlQVmdxbVZfV2VFdW5nSXh6dmtibDJseFlmcmVLbFhMTEpZNkJEbHlncHdWNmxUS0Fxc1VR?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="video: ai&#x27;s sustainability paradox ubs ubs discusses the sustainability paradox surrounding artificial intelligence, highlighting its growing energy demands alongside its potential to address environmental challenges. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Video: AI&#x27;s sustainability paradox</span>
-        <span class="article-row-meta">UBS &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> Video: AI&#x27;s sustainability paradox</span>
+        <span class="article-row-meta">UBS &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">UBS discusses the sustainability paradox surrounding artificial intelligence, highlighting its growing energy demands alongside its potential to address environmental challenges.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMihgFBVV95cUxNTGdZNThndDZKOXpSOW1QUk5XVHI2Uzk0SkZXQ3JrMnRHWEF6TXU3TEwxZmdtQnQ0b1Z0bVlEN3NnRFc1ZVZSX0tOa05IdVRpZ2s2eEJycm14QV9hRHJGV3lITmtNbFB6anJZVm9GYmUxamVxSXpXUXA3THJqTTJmT3RJaUpfQQ?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="elon musk’s colossus 2 ai data centre is leaving a pollution trail visible from space www.techtimes.co.uk elon musk&#x27;s colossus 2 ai data center in memphis is causing environmental pollution concerns visible from space. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Elon Musk’s Colossus 2 AI Data Centre Is Leaving a Pollution Trail Visible From Space</span>
-        <span class="article-row-meta">www.techtimes.co.uk &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> Elon Musk’s Colossus 2 AI Data Centre Is Leaving a Pollution Trail Visible From Space</span>
+        <span class="article-row-meta">www.techtimes.co.uk &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">Elon Musk&#x27;s Colossus 2 AI data center in Memphis is causing environmental pollution concerns visible from space.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOaHQwOU5rVlFLYUo1M0FNRkFDOGx1ekE4RW9XX3VTbkRZc050bHh3WUpYMGdHT3o5NE9WeVR4ZUxpSlRvekstenM4R0p5ck4tU2g2XzJ0RWp5NWJhOVluaVU0YzdnUXpMWDY2LTlka0NJRjczcG9CdXRWOWtrYzluWW41V2JJbkNleTVuWE8zTkduc2FEaWo4cUJKNHY4Q28?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="guest commentary: ai can help charging operators control energy costs as networks grow automotive news artificial intelligence can help electric vehicle charging operators manage and reduce energy costs as charging networks expand. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Guest commentary: AI can help charging operators control energy costs as networks grow</span>
-        <span class="article-row-meta">Automotive News &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> Guest commentary: AI can help charging operators control energy costs as networks grow</span>
+        <span class="article-row-meta">Automotive News &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Artificial intelligence can help electric vehicle charging operators manage and reduce energy costs as charging networks expand.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOeWtFaWF4bjhfcVlrb1FYUF9MV2g3U0hCSTItUTJ3aC11aU5vR0YwbkhTaUJ4WmRNcmJaMTRzZzllRE1Nb3Bac1NoUWtiR1JaWHoxTHdwMUxmTzJVTkZWRDlQUE5NaWFZSFloXzlzZFFvS3FyMks5YUpzYkZqZllUSjBQOXVGODI3TnZ4TjRFNTc5cWlLbHVLdVowUC10WlhoSmc?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="ubs trending extra: ai&#x27;s sustainability paradox ubs ubs analyzes the complex environmental paradox surrounding artificial intelligence, balancing its potential for sustainability solutions against its massive energy footprint. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> UBS Trending Extra: AI&#x27;s sustainability paradox</span>
-        <span class="article-row-meta">UBS &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> UBS Trending Extra: AI&#x27;s sustainability paradox</span>
+        <span class="article-row-meta">UBS &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">UBS analyzes the complex environmental paradox surrounding artificial intelligence, balancing its potential for sustainability solutions against its massive energy footprint.</span>
       </span>
     </a>
@@ -908,183 +963,183 @@
        data-toppick="0" data-search="watch: trump pushes world leaders for more energy production, ai advancement at g20 pbs at the g20 summit, donald trump urged world leaders to increase energy production and advance artificial intelligence. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> WATCH: Trump pushes world leaders for more energy production, AI advancement at G20</span>
-        <span class="article-row-meta">PBS &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">PBS &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">At the G20 summit, Donald Trump urged world leaders to increase energy production and advance artificial intelligence.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/news/omantel-partners-with-brookfields-radiant-for-150mw-data-center-in-salalah/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-15"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="omantel partners with brookfield’s radiant for 150mw data center in salalah data center dynamics omantel and radiant are developing a 150mw ai data center in salalah, oman, with a total joint investment exceeding $1.5 billion. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Omantel partners with Brookfield’s Radiant for 150MW data center in Salalah</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Omantel partners with Brookfield’s Radiant for 150MW data center in Salalah</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Omantel and Radiant are developing a 150MW AI data center in Salalah, Oman, with a total joint investment exceeding $1.5 billion.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/news/glesys-brings-first-4mw-live-at-oulu-data-center-finland/" target="_blank" rel="noopener"
        data-category="scope3_cloud" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="glesys brings first 4mw live at oulu data center, finland data center dynamics glesys launched the first 4mw phase of its new data center at a former nokia site in oulu, finland. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Glesys brings first 4MW live at Oulu data center, Finland</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; Scope 3 Cloud Emissions<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> Glesys brings first 4MW live at Oulu data center, Finland</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; Scope 3 Cloud Emissions<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">Glesys launched the first 4MW phase of its new data center at a former Nokia site in Oulu, Finland.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/news/tokyo-tatemono-joins-capitaland-on-osaka-data-center-development/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-15"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="tokyo tatemono joins capitaland on osaka data center development data center dynamics tokyo tatemono is partnering with capitaland to develop a 50mw data center in osaka, japan, set for completion in 2029. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Tokyo Tatemono joins CapitaLand on Osaka data center development</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Tokyo Tatemono joins CapitaLand on Osaka data center development</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Tokyo Tatemono is partnering with CapitaLand to develop a 50MW data center in Osaka, Japan, set for completion in 2029.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQNzVmeW05bGNWVmhmTlF2NHk5eEJFQk9fcG1PVWVDUEZIZkQ4S0REa1lIZnZmWG9xSzlGRnlnOG9IZE9raW5xel8xdFNJUGlIVTBoakdBS0MwUkoxUjlYR0NadlVNOUVreGYxSzUtNUxUdDloUmlMYUtZN3BsdlFBVGVHQ0hOVWM?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="water_cooling" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="ai data centres and cumulative transboundary water use ejil: talk! this article analyzes the cumulative transboundary water use and environmental impacts associated with the operation of ai data centres. water &amp; cooling">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> AI Data Centres and Cumulative Transboundary Water Use</span>
-        <span class="article-row-meta">EJIL: Talk! &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Water &amp; Cooling</span></span>
+        <span class="article-row-title"> AI Data Centres and Cumulative Transboundary Water Use</span>
+        <span class="article-row-meta">EJIL: Talk! &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Water &amp; Cooling</span></span>
         <span class="row-summary">This article analyzes the cumulative transboundary water use and environmental impacts associated with the operation of AI data centres.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/news/taiwanese-plastics-company-formosa-partners-with-fubon-for-80mw-data-center/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="taiwanese plastics company formosa partners with fubon for 80mw data center data center dynamics formosa and fubon signed an agreement to build an 80mw ai data center in yilan county, utilizing surplus power from an existing factory. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Taiwanese plastics company Formosa partners with Fubon for 80MW data center</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> Taiwanese plastics company Formosa partners with Fubon for 80MW data center</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Formosa and Fubon signed an agreement to build an 80MW AI data center in Yilan County, utilizing surplus power from an existing factory.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/whitepapers/tcs-piping-in-liquid-cooled-ai-data-centers/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="water_cooling" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="tcs piping in liquid-cooled ai data centers data center dynamics schneider electric and nvidia released a white paper outlining best practices for installing and maintaining liquid cooling systems in ai data centers. water &amp; cooling">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> TCS piping in liquid-cooled AI data centers</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Water &amp; Cooling</span></span>
+        <span class="article-row-title"> TCS piping in liquid-cooled AI data centers</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Water &amp; Cooling</span></span>
         <span class="row-summary">Schneider Electric and NVIDIA released a white paper outlining best practices for installing and maintaining liquid cooling systems in AI data centers.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://www.datacenterdynamics.com/en/news/corevex-digital-launches-to-deploy-prefabricated-ai-data-centers-at-energized-sites/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="corevex digital launches to deploy prefabricated ai data centers at energized sites data center dynamics corevex digital launched to deploy prefabricated ai data centers at already energized sites to circumvent power interconnection bottlenecks. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Corevex Digital launches to deploy prefabricated AI data centers at energized sites</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-title"> Corevex Digital launches to deploy prefabricated AI data centers at energized sites</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Corevex Digital launched to deploy prefabricated AI data centers at already energized sites to circumvent power interconnection bottlenecks.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPc2VMVzZEZnk1d09BakI2RHREMXZUT01EZE45aEVqZDVXUmRfYXVOdEVOREZMT1JLNXp0cXpLelo3YWptOVlGc3FtX19GT1E3YW1lVXA1VThvWUNSUnZCc21IMEliMWJZbXRFYmJzV0JkdUxpTVBHSWlOU2VnSGIxODVZV21jc3hTTHQ1ZTN3?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="52% of americans expect ai to harm the environment, more than double the share in 2024 the cool down a poll shows that 52 percent of americans expect artificial intelligence to harm the environment, more than double the share in 2024. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> 52% of Americans expect AI to harm the environment, more than double the share in 2024</span>
-        <span class="article-row-meta">The Cool Down &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> 52% of Americans expect AI to harm the environment, more than double the share in 2024</span>
+        <span class="article-row-meta">The Cool Down &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">A poll shows that 52 percent of Americans expect artificial intelligence to harm the environment, more than double the share in 2024.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQVNQdkJLa0hKc3NTUGczN3EwSnZUOEVYQU5lajJnZk5yNzlzamFuQVB2bEVFYUFuRDNDYU5DNS1VRkY0LXZ2UE1Gd2xqaXhuMjE3bTQzT0NMMEhfeDdrSm0tNzY1V1dJTVJVbWYyNnE3V29PRkxfaUE5NXpLVmVRVVl5NkpHZFk0cENKSkpya3ZFeWhuM0xYSVV5Y1NLVVlXWk15d0swQ1RzdHljTm1WSnNEb01kaEVtMlRrZEg0SklwcXNPNzJ6X0JwQ1JYTXJocUJjUA?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="seattle startup neuralwatt lands $7m to help data centers squeeze more ai out of the power they already have geekwire seattle startup neuralwatt secured $7 million in funding to help data centers improve energy efficiency for ai workloads. hardware &amp; efficiency">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Seattle startup Neuralwatt lands $7M to help data centers squeeze more AI out of the power they already have</span>
-        <span class="article-row-meta">GeekWire &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
+        <span class="article-row-title"> Seattle startup Neuralwatt lands $7M to help data centers squeeze more AI out of the power they already have</span>
+        <span class="article-row-meta">GeekWire &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">Seattle startup Neuralwatt secured $7 million in funding to help data centers improve energy efficiency for AI workloads.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9WXy1YT2xiVFB4M25MNC1qeUZDbnNWOFBvYWJPNmREdjBrc3dVajd5aDlseHRqUzdoeDVrTEU0QlpqdTZ3cE96SUljeFhDVFZ4WkU4VEVGVTZHeXdoUWFzMm02M3U?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-15"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="investors say nvidia has a special responsibility for ai’s rising energy use amwatch pre-filtered: matches the environmental+ai keyword gate, but reads as investor/market framing with no emissions-specific term in the headline. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Investors say Nvidia has a special responsibility for AI’s rising energy use</span>
-        <span class="article-row-meta">AMWatch &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Investors say Nvidia has a special responsibility for AI’s rising energy use</span>
+        <span class="article-row-meta">AMWatch &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Pre-filtered: matches the environmental+AI keyword gate, but reads as investor/market framing with no emissions-specific term in the headline.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOZUMxYkhKZG5lRkJTXzFXXzQ5RFZ2Wm04Z2FtNlF0ODlvUzN1c2tBU2RBdEpYVzhpZ0oxVi1nOFZoVWNMTXh2TFNPelNoamp5N1l3OXBPTEZndGxHVlhHNFR5SHpjLTQ0d0MtNDg2NG9vS1ZUZWRDUkp6VGNFNElwY0tNSnN6TERSZF8wcXdDLXVyaDhqX3htQTZHMHJHOXBZVTRseWh5U2hVRks2OERsZ0dRX1BWdjBVWWo5UFUtV3F4QU5paXo3MVFn?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="four indian organisations use ai for climate and carbon the csr universe four indian organizations are leveraging artificial intelligence to address climate change and carbon management initiatives. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Four Indian Organisations Use AI for Climate and Carbon</span>
-        <span class="article-row-meta">The CSR Universe &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> Four Indian Organisations Use AI for Climate and Carbon</span>
+        <span class="article-row-meta">The CSR Universe &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">Four Indian organizations are leveraging artificial intelligence to address climate change and carbon management initiatives.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPeGRLbVpfTF9QbkdRSFN0WkI5YkEtb0tFYzVfa2Y1TTZMUUJmNFNJemhCTFBJTElIZDZVdXF6ZGNFb3VocXphU25WZGJhNE9oNWEzOWZ4bTFmWDVuQ1VRMWpRTzdfUGh1TGZudkZpSHBFWGprRDgwNERGZVNub29vbDNFU2JJbG13c3NrTWtTWlJweURO?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="renewable_policy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="japan to clarify environmental rules for data centers the japan times japan is planning to establish clear environmental rules and guidelines for data centers to address their growing resource consumption. renewable sourcing &amp; policy">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Japan to clarify environmental rules for data centers</span>
-        <span class="article-row-meta">The Japan Times &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
+        <span class="article-row-title"> Japan to clarify environmental rules for data centers</span>
+        <span class="article-row-meta">The Japan Times &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
         <span class="row-summary">Japan is planning to establish clear environmental rules and guidelines for data centers to address their growing resource consumption.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxNRnRYcUtiSDBuQk5qSHNjTUhlTHVvT3NXdXRPcExVZGVEd2JsM096X0ZGVHkzZHVLZ2pDXzBVSFVMVjltVVFDYlBLNmY1eHFqWjdEYzFYSFBBVG5TSFZaUFRhdWQ0cE4yMDNpTmhJWnJQY1k2Ni1OR1BSTDRLTXZYNUJkUXE1VVRpVDZZQmJiSFZhUjBrS2QycHEzX1FWa3E4MDM4aVRKbzB0all6UXFoWUxYNUhvWG1lYlQzVEloZ1Vra0taRF9KaUpvWDkyUlhaY2RraE5Uc3B3dnVBZUVjbzZnWF9fNTA4OUcxQVdGcjZmcnE2OEk4eUNsNNIBgAJBVV95cUxOaU5hY2RWdGxlOHNYeEFmMTkyRF9fbWhKWkJ3RWFoNU5YMzFhSHJwOU0tdXRIWGo1QUI5ZDIxY2hGWWJ6SktzbEU1NERsZHRoNlhYVEVIMXRxdFMtZkVKb0F4TDVrblVDYWFlbm9zcldEdDhsZDBSYUQ2dURBdjFoaDFpX1FWZ1NVV0xzM25NMk1hd1NReW1ELUw2dmFfMGVydF9UeExsN3gyaTM1Q1dEQTV2V0tOSktjdHZuMDJoUVBZeG05SHVXZ1hTc3VYbl9CTi1wdVN1X0ZPUWRmSWdtN0xMSDB3LUF6VUFydUFMbHJBdVZZVjVrQW5EQ1NGOXhu?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="can artificial intelligence give businesses a better way to tackle climate challenges? the economic times the article examines whether artificial intelligence can provide businesses with improved methods to address climate change challenges. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Can artificial intelligence give businesses a better way to tackle climate challenges?</span>
-        <span class="article-row-meta">The Economic Times &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="article-row-title"> Can artificial intelligence give businesses a better way to tackle climate challenges?</span>
+        <span class="article-row-meta">The Economic Times &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">The article examines whether artificial intelligence can provide businesses with improved methods to address climate change challenges.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOT25MVDJyNjNFdC1fM2dweWhfOEtZY1FzZlNYLU9XcGZuSk1BR09ubkw4aTdHVmVXdmNkOFhDN0R3UlVOVWhnY1dTYk9tMjR1TVdOQmlvbjlOeHFXUHFTaWl1NTZsaVhXemtLNjI1LTVuN1hkS0RUckR0dWpjQXFRUF9oRlF4c0N4Y0hkeko4Mmk0cW5rd2lhR0VsZ19zWWszTWJVZDExLU8yRUEtZlBRbUZ2ZEt2cjhJTkFNUk83Y1RJU0ZUUmVfQTd2c9IB0AFBVV95cUxORS1IcktUNHZZM0VDVDFHMWdzdHhqeGJ0c29pQ1hPUEFDaVVDdTdIY3VTaHdwb3VFRy1ETWsxTnE1cWlfZ01aVlNRMUxYeXZjbDFSa3hEQ1RQbmJrVVo4Y0VnLUtjZGlnTWRXaXhlVDN2R3BXbEJkQ29tRnZUNDhSNU8yN3gweE5XUVRlVERETkh1Y3FrVWJPbXBaSjdhZHRjY3NtTFkxcVFsWjRkRWIxdmNEOXV1Y3VvODllaGJLX1dyZThObnRaU1o0bzhoWG1D?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="microsoft data centre project in france challenged over impact et telecom a microsoft data center project in france is facing challenges regarding its environmental and community impacts. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Microsoft data centre project in France challenged over impact</span>
-        <span class="article-row-meta">ET Telecom &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="article-row-title"> Microsoft data centre project in France challenged over impact</span>
+        <span class="article-row-meta">ET Telecom &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">A Microsoft data center project in France is facing challenges regarding its environmental and community impacts.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMzlILVlkRnhMUEh5d3hkam5uVFBTTFhOc1VqVEpSR1hIblB2LUJpeDdaTnJpV2JEaEdnaEpBSDBkTVBKV3RMQ0FvR1hHYmx4SXRuYmhZZGI2SEdRQWdQTVpRZl9JYU1iNW1DZXBCb0REOEkwUmhxX1BCNXVkdW8wU1RpZGU1TEQtZUc2cXgwMFRoVVdFTFpsaFMtaTlJVGJfVm5xcEVJd1hQTXdPRV9QeFNMUm5NNnZBZXJOR2dsdkQ?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-15"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="trump will press g20 leaders for more energy production and make a brighter pitch for ai the straits times trump will urge g20 leaders to increase energy production and present a positive outlook on artificial intelligence. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Trump will press G20 leaders for more energy production and make a brighter pitch for AI</span>
-        <span class="article-row-meta">The Straits Times &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Trump will press G20 leaders for more energy production and make a brighter pitch for AI</span>
+        <span class="article-row-meta">The Straits Times &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Trump will urge G20 leaders to increase energy production and present a positive outlook on artificial intelligence.</span>
       </span>
     </a>
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxQR085dm1XY25XdUlIQndqTlZnV1RiQmVxMktQOTBVZVU0VTFTTjd6TmY3TWIyRkozMGRYTzN0UUVFYm43eFRvYlRZME02SmM4NkU4aHY5VVlFc3hsRXl1cDl0ZmhkdFR1a0JCbS1aeDVqNjd6azhxaUJqSEt6UkxTMDVZTjVkTWVfbmpLbjlMT3hfWUpTYy1OVWhmM1RVanhWSDdMbzlSRjhhZ09tdnRIb1BaczJNUDVtRjZDWQ?oc=5" target="_blank" rel="noopener"
        data-category="scope3_cloud" data-topictag="renewable_policy" data-date="2026-12-15"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="1" data-search="55% of data centre operators source less than half their power from renewables sustainability online a survey reveals that 55% of data center operators source less than half of their power from renewable energy sources. renewable sourcing &amp; policy">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-toppick">Top pick</span><span class="tag tag-new">New</span> 55% of data centre operators source less than half their power from renewables</span>
-        <span class="article-row-meta">Sustainability Online &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; Scope 3 Cloud Emissions<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
+        <span class="article-row-title"><span class="tag tag-toppick">Top pick</span> 55% of data centre operators source less than half their power from renewables</span>
+        <span class="article-row-meta">Sustainability Online &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; Scope 3 Cloud Emissions<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
         <span class="row-summary">A survey reveals that 55% of data center operators source less than half of their power from renewable energy sources.</span>
       </span>
     </a>
@@ -1095,7 +1150,7 @@
        data-toppick="0" data-search="ai power demand 2027: why electricity is the new ai bottleneck mexc the article examines how surging power demand from artificial intelligence by 2027 makes electricity the primary bottleneck for the technology&#x27;s growth. grid &amp; energy demand">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-new">New</span> AI Power Demand 2027: Why Electricity Is the New AI Bottleneck</span>
-        <span class="article-row-meta">MEXC &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="article-row-meta">MEXC &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">The article examines how surging power demand from artificial intelligence by 2027 makes electricity the primary bottleneck for the technology&#x27;s growth.</span>
       </span>
     </a>
@@ -1106,7 +1161,7 @@
        data-toppick="0" data-search="sponsored: giving ai data centers the gift of time data center dynamics commscope launched a self-cleaning fiber connectivity technology designed to increase density and reduce installation time in ai data centers. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Sponsored: Giving AI data centers the gift of time</span>
-        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">CommScope launched a self-cleaning fiber connectivity technology designed to increase density and reduce installation time in AI data centers.</span>
       </span>
     </a>
@@ -1117,7 +1172,7 @@
        data-toppick="0" data-search="japanese stocks edge lower amid ai spending sustainability concerns; oil falls marketscreener.com japanese stocks edge lower amid concerns over the sustainability of artificial intelligence spending, while oil prices fall. ">
       <span class="article-row-body">
         <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Japanese Stocks Edge Lower Amid AI Spending Sustainability Concerns; Oil Falls</span>
-        <span class="article-row-meta">marketscreener.com &middot; <time datetime="2026-12-15">Yesterday<span class="visually-hidden">, December 15, 2026</span></time> &middot; General Conversation</span>
+        <span class="article-row-meta">marketscreener.com &middot; <time datetime="2026-12-15">Dec 15, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Japanese stocks edge lower amid concerns over the sustainability of artificial intelligence spending, while oil prices fall.</span>
       </span>
     </a>
@@ -1265,6 +1320,17 @@
       </span>
     </a>
     
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwSlE0eU8xblBWampKbFNZbnlKdlNpakpwQ05QVWFfRUZ0dGV0aVRkMlp3MnFRc05KbmwySUZCQVdxckxONWd3RU45NGlHWjlpM183R0V0RTdtWEE?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="grid_energy" data-date="2026-12-14"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="uk must build more data centres to support ai, says ex-pm blair bbc former uk prime minister tony blair stated that the uk must build more data centres to support ai development and economic growth. grid &amp; energy demand">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> UK must build more data centres to support AI, says ex-PM Blair</span>
+        <span class="article-row-meta">BBC &middot; <time datetime="2026-12-14">Dec 14, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="row-summary">Former UK Prime Minister Tony Blair stated that the UK must build more data centres to support AI development and economic growth.</span>
+      </span>
+    </a>
+    
     <a class="article-row" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPYkZxczRKeWs0S2lmWlFmcDExeW5UTmxNeE5XbXBNOGtaSVNLVVBydVBhWGt6RVhCZTh0cnJmYmhCVWZzenRNM085Zk9Uc1ZFcGxYeTZETmtHQmVZQzU4MEdFeUY2Vk4tY18zbEJ5VWV5djFFX3RzSFJqRTZuaVNJeUlYQlZ4NjJaNVA4aWRTbXktLUY4VlE?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-14"
        data-new="0" data-offtopic="0"
@@ -1383,6 +1449,17 @@
         <span class="article-row-title"> Azerbaijan’s Energy Ministry, SOCAR hold final stage of Energy &amp; AI hackathon</span>
         <span class="article-row-meta">Azərtac &middot; <time datetime="2026-12-14">Dec 14, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">Azerbaijan&#x27;s Energy Ministry and SOCAR held the final stage of their Energy &amp; AI hackathon to foster technological innovation.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBGNWI4S0VfNF9VaHlIUWxSaFNDUnF5ZGpVUXl3eXo4dzN1THZKeVdwY3N0aEN1S08xU0NXTlh0Q2ZZbHhOX1lJbzdfVnlvOVhJUC13RzNPUVdnWVlNYTFMYTBZTV9hVU9hcnItT1FhZVFjUE5tc1NZYg?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="water_cooling" data-date="2026-12-14"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="thailand sets noise, water use limits for data centres amid ai boom new age bd thailand established new noise and water use limits for data centers amid a surge in artificial intelligence infrastructure development. water &amp; cooling">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> Thailand sets noise, water use limits for data centres amid AI boom</span>
+        <span class="article-row-meta">New Age BD &middot; <time datetime="2026-12-14">Dec 14, 2026</time> &middot; General Conversation<span class="topic-chip">Water &amp; Cooling</span></span>
+        <span class="row-summary">Thailand established new noise and water use limits for data centers amid a surge in artificial intelligence infrastructure development.</span>
       </span>
     </a>
     
