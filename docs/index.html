@@ -201,7 +201,7 @@
     <div>
       <h1 class="brand">Sustainable AI Weekly Monitor</h1>
       <p class="tagline">AI &amp; sustainability news, Scope 3 audits, and cloud carbon reporting &mdash; updated hourly.</p>
-      <div class="header-meta">Last updated December 24, 2026 at 8:14 AM UTC</div>
+      <div class="header-meta">Last updated December 24, 2026 at 4:06 PM UTC</div>
     </div>
     <button type="button" class="theme-toggle" id="themeToggle">Switch to dark</button>
   </header>
@@ -227,12 +227,16 @@
         
       
         <h2>At a glance</h2>
-        <div class="stat-line"><span>Articles tracked</span><b>1151</b></div>
-        <div class="stat-line"><span>Sources</span><b>576</b></div>
+        <div class="stat-line"><span>Articles tracked</span><b>1158</b></div>
+        <div class="stat-line"><span>Sources</span><b>580</b></div>
         <div class="stat-line"><span>Days covered</span><b>29</b></div>
         <div class="stat-line"><span>New since last check</span><b>31</b></div>
-        <div class="stat-line"><span>Flagged off-topic</span><b>250</b></div>
+        <div class="stat-line"><span>Flagged off-topic</span><b>252</b></div>
       
+        <h2>Feed check</h2>
+        <p class="spike-hint">A source did not respond on the last scan. Stories already collected are still listed.</p>
+        <ul class="feed-problems"><li>Google News: HTTP 429</li></ul>
+        
       <div class="sidebar-footer">
         Sources: Google News, Data Center Dynamics, Northeastern Global News. Gemini re-checks each
         article's actual content to place it in the right category and score its relevance, not just
@@ -249,10 +253,54 @@
   <span class="how-to-item"><span class="how-to-num">3</span>Sidebar: search, date, top picks, off-topic reveal</span>
 </div>
 
-      <div class="type-tabs" role="group" aria-label="Category"><button type="button" class="type-tab on" data-category="all" aria-pressed="true">All<span class="count">901</span></button><button type="button" class="type-tab" data-category="northeastern" aria-pressed="false">Northeastern Mentions<span class="count">6</span></button><button type="button" class="type-tab" data-category="scope3_ai_audit" aria-pressed="false">Scope 3 AI Audits<span class="count">11</span></button><button type="button" class="type-tab" data-category="scope3_cloud" aria-pressed="false">Scope 3 Cloud Emissions<span class="count">45</span></button><button type="button" class="type-tab" data-category="conversation" aria-pressed="false">General Conversation<span class="count">839</span></button></div>
-      <div class="topic-pills" role="group" aria-label="Topic"><button type="button" class="topic-pill on" data-topictag="all" aria-pressed="true">All topics</button><button type="button" class="topic-pill" data-topictag="grid_energy" aria-pressed="false">Grid &amp; Energy Demand<span class="count">291</span></button><button type="button" class="topic-pill" data-topictag="emissions_disclosure" aria-pressed="false">Emissions Disclosure &amp; Audit<span class="count">29</span></button><button type="button" class="topic-pill" data-topictag="renewable_policy" aria-pressed="false">Renewable Sourcing &amp; Policy<span class="count">30</span></button><button type="button" class="topic-pill" data-topictag="water_cooling" aria-pressed="false">Water &amp; Cooling<span class="count">134</span></button><button type="button" class="topic-pill" data-topictag="hardware_efficiency" aria-pressed="false">Hardware &amp; Efficiency<span class="count">104</span></button><button type="button" class="topic-pill" data-topictag="community_political" aria-pressed="false">Community &amp; Political Response<span class="count">196</span></button><button type="button" class="topic-pill" data-topictag="corporate_strategy" aria-pressed="false">Corporate Strategy &amp; Reporting<span class="count">114</span></button></div>
+      <div class="type-tabs" role="group" aria-label="Category"><button type="button" class="type-tab on" data-category="all" aria-pressed="true">All<span class="count">906</span></button><button type="button" class="type-tab" data-category="northeastern" aria-pressed="false">Northeastern Mentions<span class="count">6</span></button><button type="button" class="type-tab" data-category="scope3_ai_audit" aria-pressed="false">Scope 3 AI Audits<span class="count">11</span></button><button type="button" class="type-tab" data-category="scope3_cloud" aria-pressed="false">Scope 3 Cloud Emissions<span class="count">45</span></button><button type="button" class="type-tab" data-category="conversation" aria-pressed="false">General Conversation<span class="count">844</span></button></div>
+      <div class="topic-pills" role="group" aria-label="Topic"><button type="button" class="topic-pill on" data-topictag="all" aria-pressed="true">All topics</button><button type="button" class="topic-pill" data-topictag="grid_energy" aria-pressed="false">Grid &amp; Energy Demand<span class="count">293</span></button><button type="button" class="topic-pill" data-topictag="emissions_disclosure" aria-pressed="false">Emissions Disclosure &amp; Audit<span class="count">29</span></button><button type="button" class="topic-pill" data-topictag="renewable_policy" aria-pressed="false">Renewable Sourcing &amp; Policy<span class="count">31</span></button><button type="button" class="topic-pill" data-topictag="water_cooling" aria-pressed="false">Water &amp; Cooling<span class="count">134</span></button><button type="button" class="topic-pill" data-topictag="hardware_efficiency" aria-pressed="false">Hardware &amp; Efficiency<span class="count">104</span></button><button type="button" class="topic-pill" data-topictag="community_political" aria-pressed="false">Community &amp; Political Response<span class="count">197</span></button><button type="button" class="topic-pill" data-topictag="corporate_strategy" aria-pressed="false">Corporate Strategy &amp; Reporting<span class="count">115</span></button></div>
       <div id="resultCount" aria-live="polite"></div>
       <div class="article-list">
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMixAJBVV95cUxQbUhfc2tiTjFuMjA0VHp6UnBXY1VKS0VaYXdjU2ZveHJyVm8yak9HbC1RY0xYaGI5ZGxHd1NvR3dEQVRZSWtCa2dGOUxCNWVwZ2hOV19vU3VqMDZUU1ktUzdxMnBSdmVvZFhwWXdYb0Z1TDdnWXZZQ25RUFBLVllDNEtBaElZU25fUEIyVGI2LWhWaDl4RHd1ZHg1bEZTa3ppTU5hYXFncTRfdm9KbUN5V2VjWnJtY1FtUE9PdEk1dDJmd01LVFNYdHRNbWhmR2JTSlg4MUM0Q1EwMjRVb1dHWjIzUnhJdm1yd0xQZV9rbkVWeHhULVA0Wm5hZ01rMUhNdlgzY05ia0pINzZGZ3QwY1ZUNEpXbWtnWGZ4Vm4zdHdpc0NrSHVfOVE4WFdweXBWcWlBRzR4Y2xXZFNsekF3bE90TUs?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="" data-date="2026-12-24"
+       data-new="1" data-offtopic="1"
+       data-toppick="0" data-search="aditi balbir on ai and sustainable business growth dailyhunt aditi balbir discusses the intersection of artificial intelligence and sustainable business growth. ">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Aditi Balbir on AI and Sustainable Business Growth</span>
+        <span class="article-row-meta">Dailyhunt &middot; <time datetime="2026-12-24">Today<span class="visually-hidden">, December 24, 2026</span></time> &middot; General Conversation</span>
+        <span class="row-summary">Aditi Balbir discusses the intersection of artificial intelligence and sustainable business growth.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQN182c2xyc3hUSGpjUzNJcWdrUU1qdmRRamMyeUxBb0lMNk9kRTJQTGc1ZHU0QVhIRV9vNm1hNk9DMWJGTGJ5Mk5UY0M3bk1yTVJMTWhxSFRVZzNUUUw1dGlfWmFLdTUtOXN4aHFwNWxRUk81WXFRa1AtLWF1S1FNOXJQLTlEQmRNU1I3MmdmdS1hUTg3VHJjS3NJdEhPQk5aYjZZMlJaUzROZFVENkYxRXE3UXlnVkJYeW44bG9PdTN1T0Rn0gHKAUFVX3lxTE1FcTk5aWt2TnZCODJvSEp3Szc5OU9rbVVYVFI1NGc3Zlg3ckl6U0c0UHZFQUpJazJQSS1zWUk3ZEFGNGh5ZzlPZjlyYm4xSWFTYXpXWFFyMWFuS0pNcmhVeVRrMWY0ckptd2l1czZYU3FHcHVGV2EyTGdTU1ZRMndhSElQLUQyV3Y4NW5YWkJyYVVCYjE1S2c4QWJDZ3ZBMFlqc0JhZDdSYUdSaU9TYVpmSVlSQzBTbmNjT0Fvak1zU2tRX25JWjNxdWc?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="grid_energy" data-date="2026-12-24"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="ai&#x27;s growing environmental cost: power, water and e-waste pressures mount cnbc tv18 the article discusses the escalating environmental impacts of artificial intelligence, focusing on increased power, water usage, and electronic waste pressures. grid &amp; energy demand">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> AI&#x27;s growing environmental cost: Power, water and e-waste pressures mount</span>
+        <span class="article-row-meta">CNBC TV18 &middot; <time datetime="2026-12-24">Today<span class="visually-hidden">, December 24, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="row-summary">The article discusses the escalating environmental impacts of artificial intelligence, focusing on increased power, water usage, and electronic waste pressures.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://www.datacenterdynamics.com/en/news/pjms-capacity-shortfall-more-than-doubles-to-163gw-amid-surging-data-center-demand/" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="grid_energy" data-date="2026-12-24"
+       data-new="1" data-offtopic="0"
+       data-toppick="1" data-search="pjm&#x27;s capacity shortfall more than doubles to 16.3gw amid surging data center demand data center dynamics pjm interconnection reported that surging data center demand has more than doubled its capacity shortfall to 16.3gw for the 2029/2030 delivery period. grid &amp; energy demand">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-toppick">Top pick</span><span class="tag tag-new">New</span> PJM&#x27;s capacity shortfall more than doubles to 16.3GW amid surging data center demand</span>
+        <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-24">Today<span class="visually-hidden">, December 24, 2026</span></time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
+        <span class="row-summary">PJM Interconnection reported that surging data center demand has more than doubled its capacity shortfall to 16.3GW for the 2029/2030 delivery period.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxOZFFYT0NiRTVxdzNxVVJBdUNzWV8xTUtsQlVHVFRVRTJ5UGo5Q2xOenMyd2JoWlJKWm9uRlVTSjBlY2RuVDQzYm9vdEYwVmhubEpYLUZ6NllGUkhHWFlNUm5DakEtS01hZUp3TE1ZTkRfMmhIU1VIU2dBZ3FkVXVCYWZNczdYTHQyalZDU21tOUNXaE9kbGVGbENQY1BtT3BtbWU2aktCbDI1Zl9pQUtENXlSODB4Yi03S2VSSXNFZkx2OUg1azdqVUx5N0FFR2dRNGfSAd8BQVVfeXFMTnNNbktTUEpKcnYxN01oUnFoYk9SM1lwYjhoZEpXZ3R0a1pTaGVWSDFoOU1ybVFQel9sT0RZUDMwemF2SVg4RG9NYVdUUlZsSkRQeTFRVDZiQnFnWlZkUzRtWGVLUER5djE2WEhaZEM2R1d4SklUNkZYMTdvakdPdlZxaFppMWlINlJXTjR0VzBjZWJkOUpYakROcUZXbXRQREJCZ0NBRThMbXRIOWdrZGUwNjJWQzJkRm5zejZhZmZmdFEzSWNaTWJQQzhkbXRhQkRqbG9tOGkyT2pLeWpZdw?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-24"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="adani international school hosts student event on ai, sustainability edexlive adani international school hosted a student event focusing on artificial intelligence and sustainability. corporate strategy &amp; reporting">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> Adani International School hosts student event on AI, sustainability</span>
+        <span class="article-row-meta">EdexLive &middot; <time datetime="2026-12-24">Today<span class="visually-hidden">, December 24, 2026</span></time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
+        <span class="row-summary">Adani International School hosted a student event focusing on artificial intelligence and sustainability.</span>
+      </span>
+    </a>
+    
     <a class="article-row" href="https://www.datacenterdynamics.com/en/marketwatch/data-center-safety-ai-infrastructure-risks/" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-24"
        data-new="1" data-offtopic="1"
@@ -563,10 +611,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE15OHAxeU9QUDFNeURKREM4cjRFdzMwUmdCNkZ1UXBuc3NCMzlZc2U0bUpya2dSSTlfNW1xYUxPRE5RYy1FcGd4aWg4ejlXLXZJNHF2bjFEVXlBaFdsdXQ1bw?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-22"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="true corporation turns ai-powered sustainability into a competitive advantage kaohoon international true corporation is leveraging artificial intelligence to drive its sustainability initiatives and create a competitive business advantage. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> True Corporation Turns AI-Powered Sustainability into a Competitive Advantage</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> True Corporation Turns AI-Powered Sustainability into a Competitive Advantage</span>
         <span class="article-row-meta">kaohoon international &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">True Corporation is leveraging artificial intelligence to drive its sustainability initiatives and create a competitive business advantage.</span>
       </span>
@@ -574,10 +622,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNNVZ5ajU0QUVVZ3o0V0NPTHVEMTZ4aEkxSGtuV2lHRXpGUDRsSHZodlVqZ3E3aHBLNTZkTV9SNzJPT0ZWcS1JUkI5NmxVc1QzVnk4N2s5OTRNMnlVLUw5bXhfOGpXSUJDOXFycDBBTkRCZlJNZUJ3Tlc2WEsxMWFCak1xOG9URXZMemQtZGVzUzItWFJJWWd5bGF1aFNfQ3llRXN2UmZWUlNTanlteU1DTlptWTIwbTRQNndpaS1B?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-22"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="ai language models use 96 percent less energy karlobag.eu ai language models use 96 percent less energy, according to a report from karlobag.eu. hardware &amp; efficiency">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> AI Language Models Use 96 Percent Less Energy</span>
+        <span class="article-row-title"> AI Language Models Use 96 Percent Less Energy</span>
         <span class="article-row-meta">KarloBag.eu &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">AI language models use 96 percent less energy, according to a report from KarloBag.eu.</span>
       </span>
@@ -585,10 +633,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1yVXlFcERlVXBkb0xGcjVobGt3c3I1ZTViYVp4My1oZlMtNnVvY1E0NHVzemZpUk1VMktpRktqWU5LY3Q3aWdnVGNMeFF3ZlNtR0Z3TlU3ZV9QcUx3WVVCYTNSdHNJeXlnb0E?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-22"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="ai, geopolitics and sustainability to reshape thailand’s 2027 business outlook nation thailand thailand&#x27;s 2027 business outlook will be shaped by artificial intelligence, geopolitics, and sustainability. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> AI, Geopolitics and Sustainability to Reshape Thailand’s 2027 Business Outlook</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> AI, Geopolitics and Sustainability to Reshape Thailand’s 2027 Business Outlook</span>
         <span class="article-row-meta">Nation Thailand &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Thailand&#x27;s 2027 business outlook will be shaped by artificial intelligence, geopolitics, and sustainability.</span>
       </span>
@@ -596,10 +644,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaWlzajRteG1WUklOVkJnQUVSUlJhcllCX1hOcFducnJzMjJnRnpMNEVYTmlRODFRRGdNQ2liWDg1NWs1Q3ZGTkthc3c2X3Z6WTRFZW5rbWxiYnczQ2x5eWNYS0lmUXVIdUdwUkdfNmViZWU1ZUFGRHBoVzZQUHlJY0hBWEZkSkFmYWM0bnVXcVVCZTFyNEtGV1owT3lqMXZxOW9PMjJLc01xMknSAbMBQVVfeXFMUFVaMld2WFVUSW45SUhjS1dmTGVPMHRpM2xLWkVUYmdCMGFqOXh5Y3ZJemwxbVpidWE0QVVnbWVjZnRYeFNmajFUUEtBcjZIR19GMHZfZV9NUTY3YlhUYkc1TWNnd05ScjFUaWRwd0hPSktkalRHMTAxY2IxTXJieV9TZDQ5ZXd0c0ZyRlVCT2VHU2s1UWtac1NSVVFvWkE4aDMwSndvRjhiaDBoclhldUVzR3c?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="grid_energy" data-date="2026-12-22"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="650 deaths in 2023 from data center electricity demand, mit study says nbc4 washington an mit study reports that electricity demand from data centers caused 650 deaths in 2023. grid &amp; energy demand">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> 650 deaths in 2023 from data center electricity demand, MIT study says</span>
+        <span class="article-row-title"> 650 deaths in 2023 from data center electricity demand, MIT study says</span>
         <span class="article-row-meta">NBC4 Washington &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">An MIT study reports that electricity demand from data centers caused 650 deaths in 2023.</span>
       </span>
@@ -607,10 +655,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBTLWxZb3d4bDI4SEpaR0JmeS1XRklnQzRTS1N2eE4wWE9DV3ljU2dQclZQS3hTV2R5WnRNWmxmcVJkdHBwSE1KT281Mk9OSFdUeDMtR25rS0VfdlJrV1AyOTdVZmJobzBjM2JZOQ?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-22"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="[science report] unist &#x27;semiconductors removed from tape&#x27; · postech &#x27;ai achievements for local companies&#x27; · &#x27;half reduction in blue hydrogen emissions&#x27; · kaist &#x27;standards for ai use in classes&#x27; · national academy of engineering &#x27;151 new members&#x27; 뉴스웍스 korean universities and institutes announce various achievements in semiconductors, ai, hydrogen emissions, and academic standards. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> [Science Report] UNIST &#x27;Semiconductors Removed from Tape&#x27; · POSTECH &#x27;AI Achievements for Local Companies&#x27; · &#x27;Half Reduction in Blue Hydrogen Emissions&#x27; · KAIST &#x27;Standards for AI Use in Classes&#x27; · National Academy of Engineering &#x27;151 New Members&#x27;</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> [Science Report] UNIST &#x27;Semiconductors Removed from Tape&#x27; · POSTECH &#x27;AI Achievements for Local Companies&#x27; · &#x27;Half Reduction in Blue Hydrogen Emissions&#x27; · KAIST &#x27;Standards for AI Use in Classes&#x27; · National Academy of Engineering &#x27;151 New Members&#x27;</span>
         <span class="article-row-meta">뉴스웍스 &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Korean universities and institutes announce various achievements in semiconductors, AI, hydrogen emissions, and academic standards.</span>
       </span>
@@ -657,6 +705,17 @@
         <span class="article-row-title"><span class="tag tag-new">New</span> The future of AI depends on the future of energy</span>
         <span class="article-row-meta">World Economic Forum &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">The future growth and scalability of artificial intelligence heavily rely on securing sufficient and reliable energy sources.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxQaGRzN1BFRG5WLUNUVmYtQVREclkzbzVZZmNYYzRZckdmNm0xaG55M3FCOFJ4OWkwZll6bER6dS11bV9yb2hxZnFFaXdZU3hWbHdiNjRyQjJpZDFWYXF2T05mVUg5TVg4SGRBX0lIbXhHWjZvOWVTWi1TRWcxNXVWdkRjRE5KNkM2ZmRHdG5YZkhlZnpGZUsxZjhqNXBRNllJX09ycV9XekRENll2bTNTWE5wQmtRdmV0Ql9YM042VVVrOGdfSkxWTjROSl9YVlo2LXp5WF9ZdnZMSWg1Tmc?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="community_political" data-date="2026-12-22"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="michigan&#x27;s ai data center debate through a jewish lens thejewishnews.com an article explores the debate surrounding michigan&#x27;s artificial intelligence data center development through a jewish perspective. community &amp; political response">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> Michigan&#x27;s AI Data Center Debate Through a Jewish Lens</span>
+        <span class="article-row-meta">thejewishnews.com &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
+        <span class="row-summary">An article explores the debate surrounding Michigan&#x27;s artificial intelligence data center development through a Jewish perspective.</span>
       </span>
     </a>
     
@@ -772,10 +831,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxOakxKYUJSWldENDJFcHk2a2NGbDBPYUhXZ19ZMHkzZV8zNkVLUlZmcnVJNm84Z3l1eGh6ZmxLaEhXclljeFNhTHBDM0VVeHRRNG5yUFZfb2FaWXlKb3JGZVZ2aTFtVXFycHVNbllrRW1Md2EyanF4a0xLS2NnUVdmRVFBZXlyX2VVQUVudUFETW1XT0dHLWljaWdjMHA5MXJUbWdQRGVCeVhmMFVPU29SbHJ4NHNvZTAtdGtqVTQ4dTJGbTE3QTdNWThMSGNoNVpLRzgwdlRkemJGMjByOXfSAeMBQVVfeXFMT1NWQ2U3ZGpwa19wQzJ1YlhfNUx3T2d5SjNGSGlqZTJYSWhIU2JOUFRXNXVfX0ZnQ1dsYlFidm9fS0huNlhDbmVzSnFPWmF0aVZwdEozYnRKaVQ4eVR4akJkeENxX2YzdTNxTHVGbjVFbXRYdkoxbUFkNHdIejBQcFpHWDc1ZzNaeHBrekVrTFFXV3dCS1laaklJb1RWc2kyNmoyRmpiQUc1NzJOVU9ZZ2lTVmY0Ymw5ZFpOVnBvakNsOWs1b2hUa0Qtbms1SHFldWhMSlNGX1NXX2lpWmw1em8xcUU?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="corporate_strategy" data-date="2026-12-22"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="green nudges and ai: how everyday decisions could shape a more sustainable future devdiscourse the article discusses how combining green nudges and artificial intelligence can help guide everyday decisions toward a more sustainable future. corporate strategy &amp; reporting">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> Green Nudges and AI: How Everyday Decisions Could Shape a More Sustainable Future</span>
+        <span class="article-row-title"> Green Nudges and AI: How Everyday Decisions Could Shape a More Sustainable Future</span>
         <span class="article-row-meta">Devdiscourse &middot; <time datetime="2026-12-22">Dec 22, 2026</time> &middot; General Conversation<span class="topic-chip">Corporate Strategy &amp; Reporting</span></span>
         <span class="row-summary">The article discusses how combining green nudges and artificial intelligence can help guide everyday decisions toward a more sustainable future.</span>
       </span>
@@ -1102,10 +1161,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBKdGZlM3ZwMFl2dkp5TFpPbHFZOS16MEtxY1ZGTWE2N3ozSUFHaVNURTlpcmhldFgzS1JUOTJOdllFSERRU1V5M29VSDBiTkNXYVBQTUVXbTZ1eWhzZFBoWFE3WEFfTUpITWR3cUhMOXRfSlR0UjFjSkxYVi1FVE0?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="community_political" data-date="2026-12-21"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="california forever drops data centers from expansion plan amid growing regional opposition davis vanguard california forever removed data centers from its expansion plan following growing regional opposition regarding resource impacts. community &amp; political response">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> California Forever Drops Data Centers from Expansion Plan Amid Growing Regional Opposition</span>
+        <span class="article-row-title"> California Forever Drops Data Centers from Expansion Plan Amid Growing Regional Opposition</span>
         <span class="article-row-meta">Davis Vanguard &middot; <time datetime="2026-12-21">Dec 21, 2026</time> &middot; General Conversation<span class="topic-chip">Community &amp; Political Response</span></span>
         <span class="row-summary">California Forever removed data centers from its expansion plan following growing regional opposition regarding resource impacts.</span>
       </span>
@@ -1207,6 +1266,17 @@
         <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> Granite deploys containerized data center in Copenhagen, Denmark</span>
         <span class="article-row-meta">Data Center Dynamics &middot; <time datetime="2026-12-21">Dec 21, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">Granite deployed a containerized AI data center in Copenhagen while partnering with Axelera AI to use European-designed inference hardware.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPbXh6Z1ctdElZQldRR1pfV3hLUlBnMlMyWUVpM0ZZc3MxM2lTaVFtVWVHWGVQN1N6TkxqWkZub3JpYTJXa2pYbXo1cnNsS1g2OHBBaTJfclg2c2ZzVkdfeDN3UnRvTklybTdWVmpvenNrN0RJdy1aOENqTVZYbGt2aw?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="" data-date="2026-12-21"
+       data-new="1" data-offtopic="1"
+       data-toppick="0" data-search="windows 11 on iphone duo: gemini 4 carbon role shattered.io this speculative headline discusses running windows 11 on an iphone duo alongside gemini 4 carbon, lacking any substantive sustainability or ai-energy content. ">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> Windows 11 on iPhone Duo: Gemini 4 Carbon Role</span>
+        <span class="article-row-meta">shattered.io &middot; <time datetime="2026-12-21">Dec 21, 2026</time> &middot; General Conversation</span>
+        <span class="row-summary">This speculative headline discusses running Windows 11 on an iPhone Duo alongside Gemini 4 Carbon, lacking any substantive sustainability or AI-energy content.</span>
       </span>
     </a>
     
@@ -1818,9 +1888,9 @@
     <a class="article-row" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPNWowN08ySjFUMVdFbFNpWEFHb2thTzlHQnVaMzM0SUNQSjRTSmNNV2ZBTHFJempGMjZaTVlzNTNiaUV1R2hwa19ZU2pzdXJUWDN5WC1ra05ocWt3aGRId1NTZXBKSlBuMzNMMVFrMGhZZjFYQnhRWHNUTDFXWVc5X2IzR2s5WG9QUGdzRHFjNnJaRmM?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-18"
        data-new="0" data-offtopic="0"
-       data-toppick="1" data-search="world’s most energy-efficient billion-parameter large language model uses brain-inspired chips uc santa cruz - news researchers at uc santa cruz developed an energy-efficient large language model that runs on brain-inspired neuromorphic chips. hardware &amp; efficiency">
+       data-toppick="0" data-search="world’s most energy-efficient billion-parameter large language model uses brain-inspired chips uc santa cruz - news researchers at uc santa cruz developed an energy-efficient large language model that runs on brain-inspired neuromorphic chips. hardware &amp; efficiency">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-toppick">Top pick</span> World’s most energy-efficient billion-parameter large language model uses brain-inspired chips</span>
+        <span class="article-row-title"> World’s most energy-efficient billion-parameter large language model uses brain-inspired chips</span>
         <span class="article-row-meta">UC Santa Cruz - News &middot; <time datetime="2026-12-18">Dec 18, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">Researchers at UC Santa Cruz developed an energy-efficient large language model that runs on brain-inspired neuromorphic chips.</span>
       </span>
@@ -2169,10 +2239,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPYWdfSWNwWkozS0JVWEc2Qm5tbHpaUFFfUnNrWDhXN1lPZkVwT2xDcjRkWWZqaThaZnZSMXZWc1FJd3hwREs2UGFHaVV0enVoa2xZQ0ZWNXZPNy1mbkVkRWUtMHJwSEFrRWR6aEMwRlZFcjJFOXVEbTJuMjJpM3VBY3NNS0ZLdTVrbzM5US1kU3lISVdaQmpFaDd2OGJTeXdRcy0wNW8yWU0wVm5vNlY0RndZbUhRWGZ0VDU4aEFn?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="hardware_efficiency" data-date="2026-12-18"
-       data-new="1" data-offtopic="0"
+       data-new="0" data-offtopic="0"
        data-toppick="0" data-search="gggi assesses philippine data center facilities for energy-efficient ai accelerator pilot global green growth institute the global green growth institute is assessing philippine data center facilities for an energy-efficient ai accelerator pilot project. hardware &amp; efficiency">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span> GGGI Assesses Philippine Data Center Facilities for Energy-Efficient AI Accelerator Pilot</span>
+        <span class="article-row-title"> GGGI Assesses Philippine Data Center Facilities for Energy-Efficient AI Accelerator Pilot</span>
         <span class="article-row-meta">Global Green Growth Institute &middot; <time datetime="2026-12-18">Dec 18, 2026</time> &middot; General Conversation<span class="topic-chip">Hardware &amp; Efficiency</span></span>
         <span class="row-summary">The Global Green Growth Institute is assessing Philippine data center facilities for an energy-efficient AI accelerator pilot project.</span>
       </span>
@@ -2373,6 +2443,17 @@
         <span class="article-row-title"><span class="tag tag-new">New</span> Georgetown Masterclass at COP31 Explores the Energy Transition in the AI Era</span>
         <span class="article-row-meta">McDonough School of Business &middot; <time datetime="2026-12-17">Dec 17, 2026</time> &middot; General Conversation<span class="topic-chip">Grid &amp; Energy Demand</span></span>
         <span class="row-summary">Georgetown University hosted a masterclass at COP31 examining the intersection of the energy transition and the artificial intelligence era.</span>
+      </span>
+    </a>
+    
+    <a class="article-row" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOc21qOTBvcXJXV3V1aEdZbUE1UmNrb2hxeTI3bHpucVIwM0R4VE1IcVg5MDBDbGVDbEtLa29QR1cySE82cjhmVDEwd3c1TWNiUWpFVEFNX29LMGpQb25NUEgtRVpXaGNsQjdUWE84Mm5xUEtYNlpBMEFTaEkydjJ4eEZJbHFaQnQ5N2dpR3JZWVVTWkxHYmRwUGZkRXdrMzhMdmF4S1NoSm9rTVJGOTBXSXhKODB0NllNZlhVd3BhN29WYXYxVnRfMmNXR1JoX0Rp?oc=5" target="_blank" rel="noopener"
+       data-category="conversation" data-topictag="renewable_policy" data-date="2026-12-17"
+       data-new="1" data-offtopic="0"
+       data-toppick="0" data-search="ontario unveils its ai industrial strategy and final data centre playbook: what data centre operators and ai adopters need to know dentons ontario has unveiled its ai industrial strategy and final data centre playbook for operators and adopters. renewable sourcing &amp; policy">
+      <span class="article-row-body">
+        <span class="article-row-title"><span class="tag tag-new">New</span> Ontario unveils its AI Industrial Strategy and final Data Centre Playbook: What data centre operators and AI adopters need to know</span>
+        <span class="article-row-meta">Dentons &middot; <time datetime="2026-12-17">Dec 17, 2026</time> &middot; General Conversation<span class="topic-chip">Renewable Sourcing &amp; Policy</span></span>
+        <span class="row-summary">Ontario has unveiled its AI Industrial Strategy and final Data Centre Playbook for operators and adopters.</span>
       </span>
     </a>
     
@@ -3115,10 +3196,10 @@
     
     <a class="article-row" href="https://news.google.com/rss/articles/CBMiggJBVV95cUxPU0dpN3lkU0c5UW94OEJFVjNSc3hPMGJCU0lJQnRxNzJRRC1WUTh5eDFJMTdqaVhRYXB2U0FUU3VTV1ZPS2pjVk5jOXlNRWtTSEpncjBNNXpXYklCVlNiOXZmc2F2eUNvaXEwQjRUbXJUTk1lVGotdGtLbkdzbkJYM2ktV2RscFZLTTBNV2NfTWtYV0lOa000NEJ5OGZXX0o2M3BzYmg4OTBNQWpmTEo3UzY3SURaRExQRDV4NnN0ejRCT19VaWFiZHVxdzQ1WFgzQjRkRVZZci1DQjNTNTY3cGpKcDNpSlNRaGFubUQ3OFlCQk8zam80SWlYZjE3SXpQQ1E?oc=5" target="_blank" rel="noopener"
        data-category="conversation" data-topictag="" data-date="2026-12-16"
-       data-new="1" data-offtopic="1"
+       data-new="0" data-offtopic="1"
        data-toppick="0" data-search="subt3rra advances plans for underground ai data centre platform in india; secures strategic investment from dynamite blockchain press trust of india subt3rra advanced plans for an underground ai data centre platform in india and secured strategic investment from dynamite blockchain. ">
       <span class="article-row-body">
-        <span class="article-row-title"><span class="tag tag-new">New</span><span class="tag tag-offtopic">Off-topic?</span> SUBT3RRA Advances Plans for Underground AI Data Centre Platform in India; Secures Strategic Investment from Dynamite Blockchain</span>
+        <span class="article-row-title"><span class="tag tag-offtopic">Off-topic?</span> SUBT3RRA Advances Plans for Underground AI Data Centre Platform in India; Secures Strategic Investment from Dynamite Blockchain</span>
         <span class="article-row-meta">Press Trust of India &middot; <time datetime="2026-12-16">Dec 16, 2026</time> &middot; General Conversation</span>
         <span class="row-summary">SUBT3RRA advanced plans for an underground AI data centre platform in India and secured strategic investment from Dynamite Blockchain.</span>
       </span>
