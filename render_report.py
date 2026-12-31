@@ -1096,7 +1096,7 @@ def render(out_dir=None, db_path=None):
       <div id="resultCount" aria-live="polite"></div>
       <div class="article-list">{rows_html}</div>
       {empty_state}
-      <footer class="site-footer">Automatically refreshed on a schedule via GitHub Actions.</footer>
+      <footer class="site-footer">Automatically refreshed on a schedule via GitHub Actions. Made by <a href="https://joshuamoy.com/" target="_blank" rel="noopener">Joshua Moy</a>.</footer>
     </main>
   </div>
 {SCRIPT}
